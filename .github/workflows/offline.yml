@@ -41,6 +41,9 @@ jobs:
           npm ci --prefix layout
           cd layout && npx playwright install --with-deps chromium
       - name: Python quality and tests
+        env:
+          # Provider tests use mocked HTTP; pytest still blocks network access.
+          PRIVACY_MODE: redacted_external
         run: |
           ruff check backend
           ruff format --check backend

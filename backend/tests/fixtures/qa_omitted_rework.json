@@ -1,0 +1,241 @@
+{
+  "outline": {
+    "process": true,
+    "reason": null,
+    "title": "Отгрузка комплекта товара",
+    "participants": [
+      "Кладовщик",
+      "Контролёр качества"
+    ],
+    "trigger": "Формирование комплекта товара",
+    "trigger_source_ids": [
+      "s2"
+    ],
+    "stages": [
+      {
+        "key": "form",
+        "name": "Формирование комплекта",
+        "actor": "Кладовщик",
+        "source_ids": [
+          "s2"
+        ],
+        "source_action_ids": [
+          "a_65408e6d4219a998af78",
+          "a_b538c5ef372fdb181fda"
+        ],
+        "task_kind": "userTask"
+      },
+      {
+        "key": "inspect",
+        "name": "Сверка комплекта",
+        "actor": "Контролёр качества",
+        "source_ids": [
+          "s3",
+          "s6"
+        ],
+        "source_action_ids": [
+          "a_ff4f8045fa61e84da248",
+          "a_7066ad16b0a2f262a13a"
+        ],
+        "task_kind": "userTask"
+      },
+      {
+        "key": "fix",
+        "name": "Исправление позиций",
+        "actor": "Кладовщик",
+        "source_ids": [
+          "s5"
+        ],
+        "source_action_ids": [
+          "a_24633abbdb29705e3dc6",
+          "a_e5ae0db21bf20dc5ec4f"
+        ],
+        "task_kind": "userTask"
+      },
+      {
+        "key": "approve",
+        "name": "Разрешение отгрузки",
+        "actor": "Контролёр качества",
+        "source_ids": [
+          "s8"
+        ],
+        "source_action_ids": [
+          "a_da53f7fcdeb3ac6b522f"
+        ],
+        "task_kind": "userTask"
+      },
+      {
+        "key": "ship",
+        "name": "Упаковка и передача перевозчику",
+        "actor": "Кладовщик",
+        "source_ids": [
+          "s9"
+        ],
+        "source_action_ids": [
+          "a_2ed4cd5e96a63266e0db",
+          "a_0953ce03e4f1ebd34158"
+        ],
+        "task_kind": "userTask"
+      }
+    ],
+    "blocks": [
+      {
+        "kind": "action",
+        "stage": "form",
+        "name": null,
+        "source_ids": [
+          "s2"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "repeat",
+        "stage": null,
+        "name": null,
+        "source_ids": [
+          "s4",
+          "s7"
+        ],
+        "blocks": [
+          {
+            "kind": "action",
+            "stage": "inspect",
+            "name": null,
+            "source_ids": [
+              "s3",
+              "s6"
+            ],
+            "blocks": [],
+            "branches": [],
+            "target_stage": null,
+            "repeat_when": null,
+            "exit_when": null,
+            "end_mode": "normal"
+          },
+          {
+            "kind": "decision",
+            "stage": null,
+            "name": "Есть несоответствия?",
+            "source_ids": [
+              "s4"
+            ],
+            "blocks": [],
+            "branches": [
+              {
+                "condition": "Есть",
+                "source_ids": [
+                  "s4"
+                ],
+                "blocks": [
+                  {
+                    "kind": "action",
+                    "stage": "fix",
+                    "name": null,
+                    "source_ids": [
+                      "s5"
+                    ],
+                    "blocks": [],
+                    "branches": [],
+                    "target_stage": null,
+                    "repeat_when": null,
+                    "exit_when": null,
+                    "end_mode": "normal"
+                  },
+                  {
+                    "kind": "action",
+                    "stage": "inspect",
+                    "name": null,
+                    "source_ids": [
+                      "s6"
+                    ],
+                    "blocks": [],
+                    "branches": [],
+                    "target_stage": null,
+                    "repeat_when": null,
+                    "exit_when": null,
+                    "end_mode": "normal"
+                  }
+                ]
+              },
+              {
+                "condition": "Нет",
+                "source_ids": [],
+                "blocks": []
+              }
+            ],
+            "target_stage": null,
+            "repeat_when": null,
+            "exit_when": null,
+            "end_mode": "normal"
+          }
+        ],
+        "branches": [],
+        "target_stage": "inspect",
+        "repeat_when": "Есть несоответствия",
+        "exit_when": "Нет несоответствий",
+        "end_mode": "normal"
+      },
+      {
+        "kind": "action",
+        "stage": "approve",
+        "name": null,
+        "source_ids": [
+          "s8"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "action",
+        "stage": "ship",
+        "name": null,
+        "source_ids": [
+          "s9"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "outcome",
+        "stage": null,
+        "name": "Комплект отгружен",
+        "source_ids": [
+          "s10"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      }
+    ],
+    "questions": []
+  },
+  "sources": {
+    "description": "Участники: кладовщик и контролёр качества. Кладовщик формирует комплект товара и передаёт его контролёру качества. Контролёр качества сверяет комплект с заказом. Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику. Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества. Контролёр снова выполняет ту же сверку. При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо. Когда несоответствий нет, контролёр разрешает отгрузку. Затем кладовщик упаковывает комплект и передаёт его перевозчику. Процесс завершается с результатом «Комплект отгружен».\n",
+    "s1": "Участники: кладовщик и контролёр качества.",
+    "s2": "Кладовщик формирует комплект товара и передаёт его контролёру качества.",
+    "s3": "Контролёр качества сверяет комплект с заказом.",
+    "s4": "Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику.",
+    "s5": "Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества.",
+    "s6": "Контролёр снова выполняет ту же сверку.",
+    "s7": "При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо.",
+    "s8": "Когда несоответствий нет, контролёр разрешает отгрузку.",
+    "s9": "Затем кладовщик упаковывает комплект и передаёт его перевозчику.",
+    "s10": "Процесс завершается с результатом «Комплект отгружен»."
+  }
+}

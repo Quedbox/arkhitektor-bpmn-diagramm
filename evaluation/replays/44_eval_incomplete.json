@@ -1,0 +1,47 @@
+{
+  "origin": "authored_contract_fixture",
+  "description": "Authored semantic response for a deterministic regression, not a measured live model response.",
+  "outline": {
+    "process": true,
+    "title": "44_eval_incomplete",
+    "participants": [],
+    "trigger": "Начало процесса",
+    "trigger_source_ids": [
+      "s1"
+    ],
+    "stages": [
+      {
+        "key": "a1",
+        "name": "Проверить заявку",
+        "actor": null,
+        "source_ids": [
+          "s1"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "kind": "action",
+        "stage": "a1"
+      }
+    ],
+    "questions": [
+      {
+        "stage": "a1",
+        "field": "actor",
+        "question": "Кто проверяет заявку?",
+        "options": [
+          "Оператор",
+          "Специалист"
+        ],
+        "source_id": "s1",
+        "impact": "Определяет исполнителя"
+      }
+    ]
+  },
+  "sources": {
+    "description": "Заявка проверяется. Кто выполняет проверку, пока неизвестно.\n",
+    "s1": "Заявка проверяется.",
+    "s2": "Кто выполняет проверку, пока неизвестно."
+  }
+}

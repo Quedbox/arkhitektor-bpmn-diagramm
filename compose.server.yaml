@@ -1,0 +1,45 @@
+# Optional PostgreSQL + separate leased worker. Use with compose.yaml.
+services:
+  api:
+    environment: &server_runtime
+      DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:-bpmn}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-bpmn}"
+      DATA_ENCRYPTION_KEY_FILE: /secrets/data.key
+      LOG_DIR: /data/logs
+      EMBEDDED_WORKER: "false"
+      LAYOUT_URL: http://layout:3001/layout
+      RENDER_URL: http://layout:3001/render
+    depends_on:
+      db: { condition: service_healthy }
+  worker:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["python", "-m", "app.worker"]
+    env_file:
+      - path: .env
+        required: false
+    environment: *server_runtime
+    volumes: ["data:/data", "keys:/secrets"]
+    depends_on:
+      db: { condition: service_healthy }
+      layout: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "from app.jobs import JobStore; assert JobStore().workers_ready()"]
+      interval: 15s
+      retries: 5
+      start_period: 30s
+  db:
+    restart: unless-stopped
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bpmn}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-bpmn}
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      retries: 10
+volumes:
+  postgres:

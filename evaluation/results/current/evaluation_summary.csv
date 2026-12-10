@@ -1,0 +1,5 @@
+origin,cases,stage,rejected_candidates,covered,expected_actions,label_coverage,actor_correct,actor_compared,relations_passed,relations_total,status_correct
+authored_contract_fixture,10,raw,0,85,86,0.9883720930232558,83,85,24,25,10
+authored_contract_fixture,10,processed,1,58,86,0.6744186046511628,58,58,19,25,9
+historical_model_response,2,raw,0,17,28,0.6071428571428571,17,17,4,6,2
+historical_model_response,2,processed,0,24,28,0.8571428571428571,24,24,6,6,2

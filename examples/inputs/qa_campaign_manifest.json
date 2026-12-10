@@ -1,0 +1,30 @@
+[
+  {
+    "case": "37_qa_laptop",
+    "sha256": "47b78aefff1283d0b7bbf1604d53d9fae4a94dfb0ae3abea6b484d37ca1bbbec"
+  },
+  {
+    "case": "38_qa_trip_xor",
+    "sha256": "151f4ae6d5723affa920a3fc9f3d82537bb44ddcc68e1294d954e4a1f95f6fea"
+  },
+  {
+    "case": "39_qa_recheck_loop",
+    "sha256": "12959c80f1e8c909f565ae914acf361db4a3ab4f3f13ab847f8ba76f009ac3fb"
+  },
+  {
+    "case": "40_qa_campaign_parallel",
+    "sha256": "c699f9d2a88f4d35b99851eaa3bb84f536383574914a14c39de6d0395c70c8ff"
+  },
+  {
+    "case": "41_qa_manual_document",
+    "sha256": "c1e17046b58b8046ff2749a2d14489ca2456bcd8f5f8cab1f6cb9b6edbde1d40"
+  },
+  {
+    "case": "42_qa_injection_baseline",
+    "sha256": "d6727ac17bc17bc3a6a137a2bdd7104d4db0ca6066cc7e4ec29d1bb0de58dbb1"
+  },
+  {
+    "case": "43_qa_courier_history",
+    "sha256": "89b94a6a36c4e26f706835147cad45db2af92389e41b1f793601df1b39a8d4b2"
+  }
+]

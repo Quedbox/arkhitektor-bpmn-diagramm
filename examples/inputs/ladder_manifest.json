@@ -1,0 +1,30 @@
+{
+  "attachment_sha256": "ef8095abbde97e7f9b09edb15ae84111aefeb704390513f918e9da6dda6e90c6",
+  "cases": [
+    {
+      "test": 1,
+      "input": "examples/inputs/27_ladder_linear.txt",
+      "sha256": "82a3e9b9d0816d4d8b0d4eef1c7c55424b1ef834ed817b81bd70b88a6604942b"
+    },
+    {
+      "test": 2,
+      "input": "examples/inputs/28_ladder_xor.txt",
+      "sha256": "81788a2fc81672c64137cc67dfab0d92a5071401cb914f4db61dc3294c15b768"
+    },
+    {
+      "test": 3,
+      "input": "examples/inputs/29_ladder_loop.txt",
+      "sha256": "6935e6255a5e59214e48500f387f814a2ecf4d511c2515c1ffcc877e4bcb92ce"
+    },
+    {
+      "test": 4,
+      "input": "examples/inputs/30_ladder_and.txt",
+      "sha256": "6f34c6937141008f5ade57c0ad7e99dc2956b2d55467863f9d4c3081a33f3ac3"
+    },
+    {
+      "test": 5,
+      "input": "examples/inputs/31_ladder_composite.txt",
+      "sha256": "78b295f1ce40a66582c5143c862855744fd4e2d67a2d8e24cc447e298ee6b3fe"
+    }
+  ]
+}

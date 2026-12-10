@@ -1,0 +1,558 @@
+{
+  "outline": {
+    "process": true,
+    "reason": null,
+    "title": "Процесс подготовки изменения корпоративной информационной системы",
+    "participants": [
+      "Бизнес‑заказчик",
+      "Аналитик",
+      "Команда разработки",
+      "Служба информационной безопасности",
+      "Руководитель проекта"
+    ],
+    "trigger": "Создание заявки бизнес‑заказчиком",
+    "trigger_source_ids": [
+      "s2"
+    ],
+    "stages": [
+      {
+        "key": "create_request",
+        "name": "Создание заявки",
+        "actor": "Бизнес‑заказчик",
+        "source_ids": [
+          "s2"
+        ],
+        "source_action_ids": [
+          "a_8a6de85486c1eecfcc84"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "analyze_request",
+        "name": "Анализ заявки",
+        "actor": "Аналитик",
+        "source_ids": [
+          "s2"
+        ],
+        "source_action_ids": [
+          "a_dde8ad347e87c0b2746a"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "check_requirements",
+        "name": "Проверка полноты требований",
+        "actor": "Аналитик",
+        "source_ids": [
+          "s4"
+        ],
+        "source_action_ids": [
+          "a_da7638123b3d0c71711d"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "form_questions",
+        "name": "Формирование вопросов",
+        "actor": "Аналитик",
+        "source_ids": [
+          "s5"
+        ],
+        "source_action_ids": [
+          "a_3e0b8b9fb9e2399ed2c3"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "supplement_request",
+        "name": "Дополнение заявки",
+        "actor": "Бизнес‑заказчик",
+        "source_ids": [
+          "s6"
+        ],
+        "source_action_ids": [
+          "a_7066ad16b0a2f262a13a",
+          "a_3a389bfee20d72b44bb4"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "parallel_start",
+        "name": "Запуск независимых работ",
+        "actor": null,
+        "source_ids": [
+          "s8"
+        ],
+        "source_action_ids": [
+          "a_8de8dcea93cb71ab72fa"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "dev_estimate",
+        "name": "Оценка сроков и трудозатрат",
+        "actor": "Команда разработки",
+        "source_ids": [
+          "s9"
+        ],
+        "source_action_ids": [
+          "a_4606d7481b788feb6322"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "security_check",
+        "name": "Проверка информационной безопасностью",
+        "actor": "Служба информационной безопасности",
+        "source_ids": [
+          "s9"
+        ],
+        "source_action_ids": [
+          "a_646ced3645f42ed10676"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "prepare_materials",
+        "name": "Подготовка итоговых материалов",
+        "actor": "Аналитик",
+        "source_ids": [
+          "s11"
+        ],
+        "source_action_ids": [
+          "a_3599f5c86c8480587611"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "transfer_to_manager",
+        "name": "Передача материалов руководителю проекта",
+        "actor": "Аналитик",
+        "source_ids": [
+          "s11"
+        ],
+        "source_action_ids": [
+          "a_590eb5e9cc53ad2a40b8"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "review_materials",
+        "name": "Рассмотрение материалов",
+        "actor": "Руководитель проекта",
+        "source_ids": [
+          "s12"
+        ],
+        "source_action_ids": [
+          "a_ffcdc69859d578085148"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "make_decision",
+        "name": "Принятие решения",
+        "actor": "Руководитель проекта",
+        "source_ids": [
+          "s12"
+        ],
+        "source_action_ids": [
+          "a_2b57eb820cd2af9a7223"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "transfer_to_dev",
+        "name": "Передача материалов команде разработки",
+        "actor": "Аналитик",
+        "source_ids": [
+          "s13"
+        ],
+        "source_action_ids": [
+          "a_a7ef7f7c3dc6bb74bea4"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "register_refusal",
+        "name": "Регистрация отказа и уведомление бизнес‑заказчика",
+        "actor": "Аналитик",
+        "source_ids": [
+          "s14"
+        ],
+        "source_action_ids": [
+          "a_866de1f464222d3de7e2",
+          "a_ad29a19ead1f4ac9118b"
+        ],
+        "task_kind": "task"
+      }
+    ],
+    "blocks": [
+      {
+        "kind": "action",
+        "stage": "create_request",
+        "name": null,
+        "source_ids": [
+          "s2"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "action",
+        "stage": "analyze_request",
+        "name": null,
+        "source_ids": [
+          "s2"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "action",
+        "stage": "check_requirements",
+        "name": null,
+        "source_ids": [
+          "s4"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "decision",
+        "stage": null,
+        "name": "Полнота требований достаточна?",
+        "source_ids": [
+          "s7"
+        ],
+        "blocks": [],
+        "branches": [
+          {
+            "condition": "Да",
+            "source_ids": [
+              "s7"
+            ],
+            "blocks": [
+              {
+                "kind": "action",
+                "stage": "parallel_start",
+                "name": null,
+                "source_ids": [
+                  "s8"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "parallel",
+                "stage": null,
+                "name": null,
+                "source_ids": [
+                  "s8"
+                ],
+                "blocks": [],
+                "branches": [
+                  {
+                    "condition": null,
+                    "source_ids": [
+                      "s9"
+                    ],
+                    "blocks": [
+                      {
+                        "kind": "action",
+                        "stage": "dev_estimate",
+                        "name": null,
+                        "source_ids": [
+                          "s9"
+                        ],
+                        "blocks": [],
+                        "branches": [],
+                        "target_stage": null,
+                        "repeat_when": null,
+                        "exit_when": null,
+                        "end_mode": "normal"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": null,
+                    "source_ids": [
+                      "s9"
+                    ],
+                    "blocks": [
+                      {
+                        "kind": "action",
+                        "stage": "security_check",
+                        "name": null,
+                        "source_ids": [
+                          "s9"
+                        ],
+                        "blocks": [],
+                        "branches": [],
+                        "target_stage": null,
+                        "repeat_when": null,
+                        "exit_when": null,
+                        "end_mode": "normal"
+                      }
+                    ]
+                  }
+                ],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "action",
+                "stage": "prepare_materials",
+                "name": null,
+                "source_ids": [
+                  "s11"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "action",
+                "stage": "transfer_to_manager",
+                "name": null,
+                "source_ids": [
+                  "s11"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "action",
+                "stage": "review_materials",
+                "name": null,
+                "source_ids": [
+                  "s12"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "action",
+                "stage": "make_decision",
+                "name": null,
+                "source_ids": [
+                  "s12"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "decision",
+                "stage": null,
+                "name": "Одобрено?",
+                "source_ids": [
+                  "s13",
+                  "s14"
+                ],
+                "blocks": [],
+                "branches": [
+                  {
+                    "condition": "Да",
+                    "source_ids": [
+                      "s13"
+                    ],
+                    "blocks": [
+                      {
+                        "kind": "action",
+                        "stage": "transfer_to_dev",
+                        "name": null,
+                        "source_ids": [
+                          "s13"
+                        ],
+                        "blocks": [],
+                        "branches": [],
+                        "target_stage": null,
+                        "repeat_when": null,
+                        "exit_when": null,
+                        "end_mode": "normal"
+                      },
+                      {
+                        "kind": "outcome",
+                        "stage": null,
+                        "name": "Материалы переданы",
+                        "source_ids": [
+                          "s13"
+                        ],
+                        "blocks": [],
+                        "branches": [],
+                        "target_stage": null,
+                        "repeat_when": null,
+                        "exit_when": null,
+                        "end_mode": "normal"
+                      }
+                    ]
+                  },
+                  {
+                    "condition": "Нет",
+                    "source_ids": [
+                      "s14"
+                    ],
+                    "blocks": [
+                      {
+                        "kind": "action",
+                        "stage": "register_refusal",
+                        "name": null,
+                        "source_ids": [
+                          "s14"
+                        ],
+                        "blocks": [],
+                        "branches": [],
+                        "target_stage": null,
+                        "repeat_when": null,
+                        "exit_when": null,
+                        "end_mode": "normal"
+                      },
+                      {
+                        "kind": "outcome",
+                        "stage": null,
+                        "name": "Изменение отклонено",
+                        "source_ids": [
+                          "s14"
+                        ],
+                        "blocks": [],
+                        "branches": [],
+                        "target_stage": null,
+                        "repeat_when": null,
+                        "exit_when": null,
+                        "end_mode": "normal"
+                      }
+                    ]
+                  }
+                ],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              }
+            ]
+          },
+          {
+            "condition": "Нет",
+            "source_ids": [
+              "s5",
+              "s6"
+            ],
+            "blocks": [
+              {
+                "kind": "action",
+                "stage": "form_questions",
+                "name": null,
+                "source_ids": [
+                  "s5"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "action",
+                "stage": "supplement_request",
+                "name": null,
+                "source_ids": [
+                  "s6"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "repeat",
+                "stage": null,
+                "name": null,
+                "source_ids": [
+                  "s7"
+                ],
+                "blocks": [
+                  {
+                    "kind": "action",
+                    "stage": "check_requirements",
+                    "name": null,
+                    "source_ids": [
+                      "s4"
+                    ],
+                    "blocks": [],
+                    "branches": [],
+                    "target_stage": null,
+                    "repeat_when": null,
+                    "exit_when": null,
+                    "end_mode": "normal"
+                  }
+                ],
+                "branches": [],
+                "target_stage": "check_requirements",
+                "repeat_when": "Требуется дополнительная информация",
+                "exit_when": "Требования подтверждены",
+                "end_mode": "normal"
+              }
+            ]
+          }
+        ],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      }
+    ],
+    "questions": []
+  },
+  "sources": {
+    "description": "Мне нужно описать процесс подготовки изменения корпоративной информационной системы. Заявку создаёт бизнес-заказчик, дальше её анализируют, оценивают разработчики и проверяет служба информационной безопасности. Процесс не совсем линейный, поэтому хочу собрать его постепенно вместе с тобой, без додумывания неизвестных деталей.\nАналитик сначала проверяет полноту требований в заявке. Если информации недостаточно, он формирует вопросы бизнес-заказчику. Бизнес-заказчик дополняет заявку и повторно отправляет её аналитику. Так продолжается до тех пор, пока аналитик не подтвердит, что данных достаточно для дальнейшей оценки.\nПосле того как аналитик подтвердил полноту требований, одновременно начинаются две независимые работы. Команда разработки оценивает сроки и трудозатраты, а служба информационной безопасности проводит свою проверку. Процесс не должен идти дальше, пока обе работы не завершены.\n\nПосле завершения обеих работ аналитик готовит итоговые материалы и передаёт их руководителю проекта. Руководитель проекта рассматривает материалы и принимает решение. Если изменение одобрено, аналитик передаёт материалы команде разработки, и процесс завершается событием «Материалы переданы». Если изменение не одобрено, аналитик регистрирует отказ и уведомляет бизнес-заказчика, и процесс завершается событием «Изменение отклонено».",
+    "s1": "Мне нужно описать процесс подготовки изменения корпоративной информационной системы.",
+    "s2": "Заявку создаёт бизнес-заказчик, дальше её анализируют, оценивают разработчики и проверяет служба информационной безопасности.",
+    "s3": "Процесс не совсем линейный, поэтому хочу собрать его постепенно вместе с тобой, без додумывания неизвестных деталей.",
+    "s4": "Аналитик сначала проверяет полноту требований в заявке.",
+    "s5": "Если информации недостаточно, он формирует вопросы бизнес-заказчику.",
+    "s6": "Бизнес-заказчик дополняет заявку и повторно отправляет её аналитику.",
+    "s7": "Так продолжается до тех пор, пока аналитик не подтвердит, что данных достаточно для дальнейшей оценки.",
+    "s8": "После того как аналитик подтвердил полноту требований, одновременно начинаются две независимые работы.",
+    "s9": "Команда разработки оценивает сроки и трудозатраты, а служба информационной безопасности проводит свою проверку.",
+    "s10": "Процесс не должен идти дальше, пока обе работы не завершены.",
+    "s11": "После завершения обеих работ аналитик готовит итоговые материалы и передаёт их руководителю проекта.",
+    "s12": "Руководитель проекта рассматривает материалы и принимает решение.",
+    "s13": "Если изменение одобрено, аналитик передаёт материалы команде разработки, и процесс завершается событием «Материалы переданы».",
+    "s14": "Если изменение не одобрено, аналитик регистрирует отказ и уведомляет бизнес-заказчика, и процесс завершается событием «Изменение отклонено»."
+  }
+}

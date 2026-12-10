@@ -1,0 +1,8 @@
+{
+  "case": "31_ladder_composite",
+  "replay": "evaluation/replays/31_ladder_composite.json",
+  "original_git_revision": "f214acfe3f45023fd1a9269d8c2e4f6d34506f7e",
+  "original_result": "ValidationError: Parallel branches require explicit work",
+  "portfolio_result": "ValidationError",
+  "method": "Offline compile_outline on exactly the same authored outline and sources; original app extracted with git archive to an isolated temporary directory. No inference calls."
+}

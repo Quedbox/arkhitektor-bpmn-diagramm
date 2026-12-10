@@ -1,0 +1,32 @@
+[
+  {
+    "case": "32_chat_ladder_linear",
+    "sha256": "be45aaf4e845e17326bac5f781c6a92637a0da30e653354a006528c6703f39d6",
+    "source": "Pasted handoff TEST 1",
+    "wording_unchanged": true
+  },
+  {
+    "case": "33_chat_ladder_xor",
+    "sha256": "7d511dc0271c78f6e4d5e12774fb9b5a8c3372459ca38631e2d57ead7d318996",
+    "source": "Pasted handoff TEST 2",
+    "wording_unchanged": true
+  },
+  {
+    "case": "34_chat_ladder_loop",
+    "sha256": "adb8b3649eda04614afe9d63ca7505774298bf69103f22cbb02cbd52eb782a47",
+    "source": "Pasted handoff TEST 3",
+    "wording_unchanged": true
+  },
+  {
+    "case": "35_chat_ladder_and",
+    "sha256": "16eac9ef9179f1824ca181b3d33752acb78d48a882510449d753be1671c16aa0",
+    "source": "Pasted handoff TEST 4",
+    "wording_unchanged": true
+  },
+  {
+    "case": "36_chat_ladder_composite",
+    "sha256": "8d0ee941b851fc6e3f3056f714d16cf9b751882b75a9204394a3f2a0e596e144",
+    "source": "Pasted handoff TEST 5",
+    "wording_unchanged": true
+  }
+]

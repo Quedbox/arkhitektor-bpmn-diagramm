@@ -1,0 +1,94 @@
+# Local environment files and credentials
+.env
+.env.*
+*.env
+*.env.*
+.envrc
+!.env.example
+!*.env.example
+!*.env.sample
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node and build output
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local runtime state and databases
+.state/
+.secrets/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+postgres-data/
+docker-data/
+volumes/
+backups/
+work/
+outputs/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.pid
+*.bak
+*.backup
+*.dump
+*~
+*.swp
+*.swo
+
+# Secret directories and key material
+secrets/
+credentials/
+.aws/
+.ssh/
+.huggingface/
+*.pem
+*.key
+*.keyfile
+*.p12
+*.pfx
+
+# Caches
+.cache/
+
+# Operating system and IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.code-workspace
+.codex/
+.agents/
+HANDOFF*.md
+.coverage
+.coverage.*
+htmlcov/
+
+# Reproducible model/test outputs, screenshots, traces and benchmark summaries.
+# The fixed BPMN sample is a source fixture read by backend/frontend/layout tests.
+/examples/generated/*
+!/examples/generated/fixture.bpmn

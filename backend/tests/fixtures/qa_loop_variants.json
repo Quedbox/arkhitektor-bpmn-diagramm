@@ -1,0 +1,3014 @@
+{
+  "qa-recovery-20261003-final-1/39_qa_recheck_loop/0": {
+    "outline": {
+      "process": true,
+      "reason": null,
+      "title": "Проверка и отгрузка комплекта",
+      "participants": [
+        "Кладовщик",
+        "Контролёр качества"
+      ],
+      "trigger": "Формирование комплекта товара для заказа",
+      "trigger_source_ids": [
+        "s2"
+      ],
+      "stages": [
+        {
+          "key": "form_and_transfer",
+          "name": "Сформировать и передать комплект",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s2"
+          ],
+          "source_action_ids": [
+            "a_65408e6d4219a998af78",
+            "a_b538c5ef372fdb181fda"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "receive_and_verify",
+          "name": "Получить и свернуть комплект",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s3"
+          ],
+          "source_action_ids": [
+            "a_ff4f8045fa61e84da248"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "report_discrepancy_and_return",
+          "name": "Зафиксировать несоответствия и вернуть комплект",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s4"
+          ],
+          "source_action_ids": [
+            "a_6cd6e33ba104bd768253",
+            "a_f507ccc53febdcc2d690"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "replace_items_and_resend",
+          "name": "Заменить ошибочные позиции и повторно передать",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s5"
+          ],
+          "source_action_ids": [
+            "a_24633abbdb29705e3dc6",
+            "a_e5ae0db21bf20dc5ec4f"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "repeat_verification",
+          "name": "Повторить сверку",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s6",
+            "s7"
+          ],
+          "source_action_ids": [
+            "a_7066ad16b0a2f262a13a"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "release_for_shipment",
+          "name": "Разрешить отгрузку",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s8"
+          ],
+          "source_action_ids": [
+            "a_da53f7fcdeb3ac6b522f"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "pack_and_transfer",
+          "name": "Упаковать и передать перевозчику",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s9"
+          ],
+          "source_action_ids": [
+            "a_2ed4cd5e96a63266e0db",
+            "a_0953ce03e4f1ebd34158"
+          ],
+          "task_kind": "task"
+        }
+      ],
+      "blocks": [
+        {
+          "kind": "action",
+          "stage": "form_and_transfer",
+          "name": null,
+          "source_ids": [
+            "s2"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "receive_and_verify",
+          "name": null,
+          "source_ids": [
+            "s3"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "decision",
+          "stage": null,
+          "name": "Есть несоответствия?",
+          "source_ids": [
+            "s4",
+            "s7"
+          ],
+          "blocks": [],
+          "branches": [
+            {
+              "condition": "Есть несоответствия",
+              "source_ids": [
+                "s4"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "report_discrepancy_and_return",
+                  "name": null,
+                  "source_ids": [
+                    "s4"
+                  ],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "action",
+                  "stage": "replace_items_and_resend",
+                  "name": null,
+                  "source_ids": [
+                    "s5"
+                  ],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "repeat",
+                  "stage": null,
+                  "name": null,
+                  "source_ids": [
+                    "s7"
+                  ],
+                  "blocks": [
+                    {
+                      "kind": "action",
+                      "stage": "report_discrepancy_and_return",
+                      "name": null,
+                      "source_ids": [
+                        "s4"
+                      ],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    },
+                    {
+                      "kind": "action",
+                      "stage": "replace_items_and_resend",
+                      "name": null,
+                      "source_ids": [
+                        "s5"
+                      ],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    }
+                  ],
+                  "branches": [],
+                  "target_stage": "receive_and_verify",
+                  "repeat_when": "Оставшиеся несоответствия",
+                  "exit_when": "Нет несоответствий",
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": "Нет несоответствий",
+              "source_ids": [],
+              "blocks": []
+            }
+          ],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "release_for_shipment",
+          "name": null,
+          "source_ids": [
+            "s8"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "pack_and_transfer",
+          "name": null,
+          "source_ids": [
+            "s9"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "outcome",
+          "stage": null,
+          "name": "Комплект отгружен",
+          "source_ids": [
+            "s10"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        }
+      ],
+      "questions": []
+    },
+    "sources": {
+      "description": "Участники: кладовщик и контролёр качества. Кладовщик формирует комплект товара и передаёт его контролёру качества. Контролёр качества сверяет комплект с заказом. Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику. Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества. Контролёр снова выполняет ту же сверку. При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо. Когда несоответствий нет, контролёр разрешает отгрузку. Затем кладовщик упаковывает комплект и передаёт его перевозчику. Процесс завершается с результатом «Комплект отгружен».\n",
+      "s1": "Участники: кладовщик и контролёр качества.",
+      "s2": "Кладовщик формирует комплект товара и передаёт его контролёру качества.",
+      "s3": "Контролёр качества сверяет комплект с заказом.",
+      "s4": "Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику.",
+      "s5": "Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества.",
+      "s6": "Контролёр снова выполняет ту же сверку.",
+      "s7": "При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо.",
+      "s8": "Когда несоответствий нет, контролёр разрешает отгрузку.",
+      "s9": "Затем кладовщик упаковывает комплект и передаёт его перевозчику.",
+      "s10": "Процесс завершается с результатом «Комплект отгружен»."
+    }
+  },
+  "qa-recovery-20261003-final-1/40_qa_campaign_parallel/0": {
+    "outline": {
+      "process": true,
+      "reason": null,
+      "title": "Запуск рекламной кампании",
+      "participants": [
+        "Менеджер",
+        "Дизайнер",
+        "Аналитик",
+        "Юрист",
+        "Руководитель"
+      ],
+      "trigger": "Получение запроса на рекламную кампанию",
+      "trigger_source_ids": [
+        "s2"
+      ],
+      "stages": [
+        {
+          "key": "receive_and_register_request",
+          "name": "Получить запрос и составить задание",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s2"
+          ],
+          "source_action_ids": [
+            "a_f273519a8508f42507dd",
+            "a_2cb94b1bbd1523991932",
+            "a_4d138a6e149357209b62"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "prepare_layouts",
+          "name": "Подготовить макеты",
+          "actor": "Дизайнер",
+          "source_ids": [
+            "s4"
+          ],
+          "source_action_ids": [
+            "a_054e16ebb73113de9712"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "forecast_reach",
+          "name": "Рассчитать прогноз охвата",
+          "actor": "Аналитик",
+          "source_ids": [
+            "s5"
+          ],
+          "source_action_ids": [
+            "a_495dbff1be94966b7e39"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "legal_review",
+          "name": "Проверить правовые условия",
+          "actor": "Юрист",
+          "source_ids": [
+            "s6",
+            "s9"
+          ],
+          "source_action_ids": [
+            "a_6990376d9bcfb2ca7971",
+            "a_210c999040301472f3f4"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "record_and_forward_issues",
+          "name": "Зафиксировать и передать замечания",
+          "actor": "Юрист",
+          "source_ids": [
+            "s7"
+          ],
+          "source_action_ids": [
+            "a_2207553da7f0acbf5104",
+            "a_66bf9c12bccd6ac97815"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "correct_legal_conditions",
+          "name": "Исправить правовые условия",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s8"
+          ],
+          "source_action_ids": [
+            "a_97c7ad93bb4e8a060f4a",
+            "a_211dae1405c230d561c6"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "collect_and_forward_results",
+          "name": "Собрать и передать результаты",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s12"
+          ],
+          "source_action_ids": [
+            "a_a4bccc8b8510628d3776",
+            "a_2accc27b2baa406f290c"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "review_and_decide",
+          "name": "Рассмотреть и принять решение",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s13"
+          ],
+          "source_action_ids": [
+            "a_2edec2b250fef0edd3c6",
+            "a_d061382c407b1e7a3871"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "approve_and_publish",
+          "name": "Утвердить и опубликовать",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s14"
+          ],
+          "source_action_ids": [
+            "a_1829db19b420a444cf59"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "publish_materials",
+          "name": "Опубликовать материалы",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s14"
+          ],
+          "source_action_ids": [
+            "a_75ab2ea765bcea658262"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "reject_and_notify",
+          "name": "Отказать и уведомить",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s15"
+          ],
+          "source_action_ids": [
+            "a_b1cd3de7bb761ef1d3ce"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "notify_initiator",
+          "name": "Уведомить инициатора",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s15"
+          ],
+          "source_action_ids": [
+            "a_0f72534516b74b253465"
+          ],
+          "task_kind": "task"
+        }
+      ],
+      "blocks": [
+        {
+          "kind": "action",
+          "stage": "receive_and_register_request",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "parallel",
+          "stage": null,
+          "name": null,
+          "source_ids": [
+            "s3"
+          ],
+          "blocks": [],
+          "branches": [
+            {
+              "condition": null,
+              "source_ids": [],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "prepare_layouts",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": null,
+              "source_ids": [],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "forecast_reach",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": null,
+              "source_ids": [],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "legal_review",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "repeat",
+                  "stage": null,
+                  "name": null,
+                  "source_ids": [
+                    "s7",
+                    "s8",
+                    "s9",
+                    "s10"
+                  ],
+                  "blocks": [
+                    {
+                      "kind": "action",
+                      "stage": "record_and_forward_issues",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    },
+                    {
+                      "kind": "action",
+                      "stage": "correct_legal_conditions",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    }
+                  ],
+                  "branches": [],
+                  "target_stage": "legal_review",
+                  "repeat_when": "Замечания присутствуют",
+                  "exit_when": "Замечаний нет",
+                  "end_mode": "normal"
+                }
+              ]
+            }
+          ],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "collect_and_forward_results",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "review_and_decide",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "decision",
+          "stage": null,
+          "name": "Согласовано?",
+          "source_ids": [
+            "s14",
+            "s15"
+          ],
+          "blocks": [],
+          "branches": [
+            {
+              "condition": "Согласовано",
+              "source_ids": [
+                "s14"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "approve_and_publish",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "action",
+                  "stage": "publish_materials",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "outcome",
+                  "stage": null,
+                  "name": "Кампания запущена",
+                  "source_ids": [
+                    "s14"
+                  ],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": "Отклонено",
+              "source_ids": [
+                "s15"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "reject_and_notify",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "action",
+                  "stage": "notify_initiator",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "outcome",
+                  "stage": null,
+                  "name": "Кампания отклонена",
+                  "source_ids": [
+                    "s15"
+                  ],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            }
+          ],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        }
+      ],
+      "questions": []
+    },
+    "sources": {
+      "description": "Участники: менеджер, дизайнер, аналитик, юрист и руководитель. Менеджер получает запрос на рекламную кампанию, регистрирует его и составляет задание. Затем одновременно начинаются три независимые работы. Дизайнер готовит макеты. Аналитик рассчитывает прогноз охвата. Юрист проверяет правовые условия кампании. Если юрист находит замечания, он фиксирует их и передаёт менеджеру. Менеджер исправляет правовые условия и снова направляет их юристу. Юрист повторяет ту же проверку, пока замечания не устранены. Если замечаний нет, юридическая ветвь завершена без дополнительных действий. Пока юрист и менеджер исправляют условия, две другие ветви не запускаются повторно. Только после завершения всех трёх работ менеджер собирает результаты и передаёт руководителю. Руководитель рассматривает результаты и принимает решение. При согласовании руководитель утверждает кампанию, менеджер публикует материалы; процесс завершается «Кампания запущена». При отказе руководитель указывает причину, менеджер уведомляет инициатора; процесс завершается «Кампания отклонена».\n",
+      "s1": "Участники: менеджер, дизайнер, аналитик, юрист и руководитель.",
+      "s2": "Менеджер получает запрос на рекламную кампанию, регистрирует его и составляет задание.",
+      "s3": "Затем одновременно начинаются три независимые работы.",
+      "s4": "Дизайнер готовит макеты.",
+      "s5": "Аналитик рассчитывает прогноз охвата.",
+      "s6": "Юрист проверяет правовые условия кампании.",
+      "s7": "Если юрист находит замечания, он фиксирует их и передаёт менеджеру.",
+      "s8": "Менеджер исправляет правовые условия и снова направляет их юристу.",
+      "s9": "Юрист повторяет ту же проверку, пока замечания не устранены.",
+      "s10": "Если замечаний нет, юридическая ветвь завершена без дополнительных действий.",
+      "s11": "Пока юрист и менеджер исправляют условия, две другие ветви не запускаются повторно.",
+      "s12": "Только после завершения всех трёх работ менеджер собирает результаты и передаёт руководителю.",
+      "s13": "Руководитель рассматривает результаты и принимает решение.",
+      "s14": "При согласовании руководитель утверждает кампанию, менеджер публикует материалы; процесс завершается «Кампания запущена».",
+      "s15": "При отказе руководитель указывает причину, менеджер уведомляет инициатора; процесс завершается «Кампания отклонена»."
+    }
+  },
+  "qa-recovery-20261003-final-2/39_qa_recheck_loop/0": {
+    "outline": {
+      "process": true,
+      "reason": null,
+      "title": "Формирование и отгрузка комплекта товара",
+      "participants": [
+        "Кладовщик",
+        "Контролёр качества"
+      ],
+      "trigger": "Формирование комплекта товара",
+      "trigger_source_ids": [
+        "s2"
+      ],
+      "stages": [
+        {
+          "key": "form_and_transfer",
+          "name": "Формирование и передача комплекта",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s2"
+          ],
+          "source_action_ids": [
+            "a_65408e6d4219a998af78",
+            "a_b538c5ef372fdb181fda"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "inspection",
+          "name": "Проверка комплекта",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s3"
+          ],
+          "source_action_ids": [
+            "a_ff4f8045fa61e84da248"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "record_and_return_errors",
+          "name": "Фиксация и возврат несоответствий",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s4"
+          ],
+          "source_action_ids": [
+            "a_6cd6e33ba104bd768253",
+            "a_f507ccc53febdcc2d690"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "replace_and_resend",
+          "name": "Замена позиций и повторная передача",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s5"
+          ],
+          "source_action_ids": [
+            "a_24633abbdb29705e3dc6",
+            "a_e5ae0db21bf20dc5ec4f"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "re_inspection",
+          "name": "Повторная проверка комплекта",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s6"
+          ],
+          "source_action_ids": [
+            "a_7066ad16b0a2f262a13a"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "approve delivery",
+          "name": "Разрешение отгрузки",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s8"
+          ],
+          "source_action_ids": [
+            "a_da53f7fcdeb3ac6b522f"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "pack_and_send",
+          "name": "Упаковка и передача перевозчику",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s9"
+          ],
+          "source_action_ids": [
+            "a_2ed4cd5e96a63266e0db",
+            "a_0953ce03e4f1ebd34158"
+          ],
+          "task_kind": "task"
+        }
+      ],
+      "blocks": [
+        {
+          "kind": "action",
+          "stage": "form_and_transfer",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "inspection",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "decision",
+          "stage": null,
+          "name": "Есть несоответствия?",
+          "source_ids": [
+            "s4"
+          ],
+          "blocks": [],
+          "branches": [
+            {
+              "condition": "Есть несоответствия",
+              "source_ids": [
+                "s4"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "record_and_return_errors",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "action",
+                  "stage": "replace_and_resend",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "repeat",
+                  "stage": null,
+                  "name": null,
+                  "source_ids": [
+                    "s7"
+                  ],
+                  "blocks": [
+                    {
+                      "kind": "action",
+                      "stage": "record_and_return_errors",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    },
+                    {
+                      "kind": "action",
+                      "stage": "replace_and_resend",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    },
+                    {
+                      "kind": "action",
+                      "stage": "re_inspection",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    }
+                  ],
+                  "branches": [],
+                  "target_stage": "inspection",
+                  "repeat_when": "Оставшиеся несоответствия",
+                  "exit_when": "Нет несоответствий",
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": "Нет несоответствий",
+              "source_ids": [],
+              "blocks": []
+            }
+          ],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "approve delivery",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "pack_and_send",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "outcome",
+          "stage": null,
+          "name": "Комплект отгружен",
+          "source_ids": [
+            "s10"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        }
+      ],
+      "questions": []
+    },
+    "sources": {
+      "description": "Участники: кладовщик и контролёр качества. Кладовщик формирует комплект товара и передаёт его контролёру качества. Контролёр качества сверяет комплект с заказом. Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику. Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества. Контролёр снова выполняет ту же сверку. При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо. Когда несоответствий нет, контролёр разрешает отгрузку. Затем кладовщик упаковывает комплект и передаёт его перевозчику. Процесс завершается с результатом «Комплект отгружен».\n",
+      "s1": "Участники: кладовщик и контролёр качества.",
+      "s2": "Кладовщик формирует комплект товара и передаёт его контролёру качества.",
+      "s3": "Контролёр качества сверяет комплект с заказом.",
+      "s4": "Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику.",
+      "s5": "Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества.",
+      "s6": "Контролёр снова выполняет ту же сверку.",
+      "s7": "При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо.",
+      "s8": "Когда несоответствий нет, контролёр разрешает отгрузку.",
+      "s9": "Затем кладовщик упаковывает комплект и передаёт его перевозчику.",
+      "s10": "Процесс завершается с результатом «Комплект отгружен»."
+    }
+  },
+  "qa-recovery-20261003-final-2/40_qa_campaign_parallel/0": {
+    "outline": {
+      "process": true,
+      "reason": null,
+      "title": "Запуск рекламной кампании",
+      "participants": [
+        "Менеджер",
+        "Дизайнер",
+        "Аналитик",
+        "Юрист",
+        "Руководитель"
+      ],
+      "trigger": "Получение запроса на рекламную кампанию",
+      "trigger_source_ids": [
+        "s2"
+      ],
+      "stages": [
+        {
+          "key": "receive_and_register_request",
+          "name": "Получить запрос и составить задание",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s2"
+          ],
+          "source_action_ids": [
+            "a_f273519a8508f42507dd",
+            "a_2cb94b1bbd1523991932",
+            "a_4d138a6e149357209b62"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "prepare_layouts",
+          "name": "Подготовить макеты",
+          "actor": "Дизайнер",
+          "source_ids": [
+            "s4"
+          ],
+          "source_action_ids": [
+            "a_054e16ebb73113de9712"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "forecast_reach",
+          "name": "Рассчитать прогноз охвата",
+          "actor": "Аналитик",
+          "source_ids": [
+            "s5"
+          ],
+          "source_action_ids": [
+            "a_495dbff1be94966b7e39"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "legal_review",
+          "name": "Проверить правовые условия",
+          "actor": "Юрист",
+          "source_ids": [
+            "s6",
+            "s9"
+          ],
+          "source_action_ids": [
+            "a_6990376d9bcfb2ca7971",
+            "a_210c999040301472f3f4"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "record_and_forward_issues",
+          "name": "Зафиксировать и передать замечания",
+          "actor": "Юрист",
+          "source_ids": [
+            "s7"
+          ],
+          "source_action_ids": [
+            "a_2207553da7f0acbf5104",
+            "a_66bf9c12bccd6ac97815"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "correct_legal_conditions",
+          "name": "Исправить правовые условия",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s8"
+          ],
+          "source_action_ids": [
+            "a_97c7ad93bb4e8a060f4a",
+            "a_211dae1405c230d561c6"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "collect_and_forward_results",
+          "name": "Собрать и передать результаты",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s12"
+          ],
+          "source_action_ids": [
+            "a_a4bccc8b8510628d3776",
+            "a_2accc27b2baa406f290c"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "review_and_decide",
+          "name": "Рассмотреть и принять решение",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s13"
+          ],
+          "source_action_ids": [
+            "a_2edec2b250fef0edd3c6",
+            "a_d061382c407b1e7a3871"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "approve_and_publish",
+          "name": "Утвердить и опубликовать",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s14"
+          ],
+          "source_action_ids": [
+            "a_1829db19b420a444cf59"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "publish_materials",
+          "name": "Опубликовать материалы",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s14"
+          ],
+          "source_action_ids": [
+            "a_75ab2ea765bcea658262"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "reject_and_notify",
+          "name": "Отказать и уведомить",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s15"
+          ],
+          "source_action_ids": [
+            "a_b1cd3de7bb761ef1d3ce"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "notify_initiator",
+          "name": "Уведомить инициатора",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s15"
+          ],
+          "source_action_ids": [
+            "a_0f72534516b74b253465"
+          ],
+          "task_kind": "task"
+        }
+      ],
+      "blocks": [
+        {
+          "kind": "action",
+          "stage": "receive_and_register_request",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "parallel",
+          "stage": null,
+          "name": null,
+          "source_ids": [
+            "s3"
+          ],
+          "blocks": [],
+          "branches": [
+            {
+              "condition": null,
+              "source_ids": [],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "prepare_layouts",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": null,
+              "source_ids": [],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "forecast_reach",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": null,
+              "source_ids": [],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "legal_review",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "repeat",
+                  "stage": null,
+                  "name": null,
+                  "source_ids": [
+                    "s7",
+                    "s8",
+                    "s9",
+                    "s10"
+                  ],
+                  "blocks": [
+                    {
+                      "kind": "action",
+                      "stage": "record_and_forward_issues",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    },
+                    {
+                      "kind": "action",
+                      "stage": "correct_legal_conditions",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    }
+                  ],
+                  "branches": [],
+                  "target_stage": "legal_review",
+                  "repeat_when": "Замечания присутствуют",
+                  "exit_when": "Замечаний нет",
+                  "end_mode": "normal"
+                }
+              ]
+            }
+          ],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "collect_and_forward_results",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "review_and_decide",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "decision",
+          "stage": null,
+          "name": "Согласовано?",
+          "source_ids": [
+            "s14",
+            "s15"
+          ],
+          "blocks": [],
+          "branches": [
+            {
+              "condition": "Согласовано",
+              "source_ids": [
+                "s14"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "approve_and_publish",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "action",
+                  "stage": "publish_materials",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "outcome",
+                  "stage": null,
+                  "name": "Кампания запущена",
+                  "source_ids": [
+                    "s14"
+                  ],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": "Отклонено",
+              "source_ids": [
+                "s15"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "reject_and_notify",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "action",
+                  "stage": "notify_initiator",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "outcome",
+                  "stage": null,
+                  "name": "Кампания отклонена",
+                  "source_ids": [
+                    "s15"
+                  ],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            }
+          ],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        }
+      ],
+      "questions": []
+    },
+    "sources": {
+      "description": "Участники: менеджер, дизайнер, аналитик, юрист и руководитель. Менеджер получает запрос на рекламную кампанию, регистрирует его и составляет задание. Затем одновременно начинаются три независимые работы. Дизайнер готовит макеты. Аналитик рассчитывает прогноз охвата. Юрист проверяет правовые условия кампании. Если юрист находит замечания, он фиксирует их и передаёт менеджеру. Менеджер исправляет правовые условия и снова направляет их юристу. Юрист повторяет ту же проверку, пока замечания не устранены. Если замечаний нет, юридическая ветвь завершена без дополнительных действий. Пока юрист и менеджер исправляют условия, две другие ветви не запускаются повторно. Только после завершения всех трёх работ менеджер собирает результаты и передаёт руководителю. Руководитель рассматривает результаты и принимает решение. При согласовании руководитель утверждает кампанию, менеджер публикует материалы; процесс завершается «Кампания запущена». При отказе руководитель указывает причину, менеджер уведомляет инициатора; процесс завершается «Кампания отклонена».\n",
+      "s1": "Участники: менеджер, дизайнер, аналитик, юрист и руководитель.",
+      "s2": "Менеджер получает запрос на рекламную кампанию, регистрирует его и составляет задание.",
+      "s3": "Затем одновременно начинаются три независимые работы.",
+      "s4": "Дизайнер готовит макеты.",
+      "s5": "Аналитик рассчитывает прогноз охвата.",
+      "s6": "Юрист проверяет правовые условия кампании.",
+      "s7": "Если юрист находит замечания, он фиксирует их и передаёт менеджеру.",
+      "s8": "Менеджер исправляет правовые условия и снова направляет их юристу.",
+      "s9": "Юрист повторяет ту же проверку, пока замечания не устранены.",
+      "s10": "Если замечаний нет, юридическая ветвь завершена без дополнительных действий.",
+      "s11": "Пока юрист и менеджер исправляют условия, две другие ветви не запускаются повторно.",
+      "s12": "Только после завершения всех трёх работ менеджер собирает результаты и передаёт руководителю.",
+      "s13": "Руководитель рассматривает результаты и принимает решение.",
+      "s14": "При согласовании руководитель утверждает кампанию, менеджер публикует материалы; процесс завершается «Кампания запущена».",
+      "s15": "При отказе руководитель указывает причину, менеджер уведомляет инициатора; процесс завершается «Кампания отклонена»."
+    }
+  },
+  "qa-recovery-20261003-verified-1/39_qa_recheck_loop/0": {
+    "outline": {
+      "process": true,
+      "reason": null,
+      "title": "Проверка и отгрузка комплекта товара",
+      "participants": [
+        "Кладовщик",
+        "Контролёр качества"
+      ],
+      "trigger": "Формирование комплекта товара",
+      "trigger_source_ids": [
+        "s2"
+      ],
+      "stages": [
+        {
+          "key": "form_set",
+          "name": "Формирование комплекта",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s2"
+          ],
+          "source_action_ids": [
+            "a_65408e6d4219a998af78",
+            "a_b538c5ef372fdb181fda"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "inspect",
+          "name": "Сверка комплекта",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s3",
+            "s6"
+          ],
+          "source_action_ids": [
+            "a_ff4f8045fa61e84da248",
+            "a_7066ad16b0a2f262a13a"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "record_and_return_errors",
+          "name": "Фиксация несоответствий и возврат",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s4"
+          ],
+          "source_action_ids": [
+            "a_6cd6e33ba104bd768253",
+            "a_f507ccc53febdcc2d690"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "correct_and_resend",
+          "name": "Исправление и повторная передача",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s5"
+          ],
+          "source_action_ids": [
+            "a_24633abbdb29705e3dc6",
+            "a_e5ae0db21bf20dc5ec4f"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "approve_shipment",
+          "name": "Разрешение отгрузки",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s8"
+          ],
+          "source_action_ids": [
+            "a_da53f7fcdeb3ac6b522f"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "package_and_handover",
+          "name": "Упаковка и передача перевозчику",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s9"
+          ],
+          "source_action_ids": [
+            "a_2ed4cd5e96a63266e0db",
+            "a_0953ce03e4f1ebd34158"
+          ],
+          "task_kind": "task"
+        }
+      ],
+      "blocks": [
+        {
+          "kind": "action",
+          "stage": "form_set",
+          "name": null,
+          "source_ids": [
+            "s2"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "repeat",
+          "stage": null,
+          "name": null,
+          "source_ids": [
+            "s4",
+            "s5",
+            "s6",
+            "s7"
+          ],
+          "blocks": [
+            {
+              "kind": "decision",
+              "stage": null,
+              "name": null,
+              "source_ids": [
+                "s4"
+              ],
+              "blocks": [],
+              "branches": [
+                {
+                  "condition": "Есть несоответствия",
+                  "source_ids": [
+                    "s4"
+                  ],
+                  "blocks": [
+                    {
+                      "kind": "action",
+                      "stage": "record_and_return_errors",
+                      "name": null,
+                      "source_ids": [
+                        "s4"
+                      ],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    },
+                    {
+                      "kind": "action",
+                      "stage": "correct_and_resend",
+                      "name": null,
+                      "source_ids": [
+                        "s5"
+                      ],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    }
+                  ]
+                },
+                {
+                  "condition": "Нет несоответствий",
+                  "source_ids": [
+                    "s8"
+                  ],
+                  "blocks": []
+                }
+              ],
+              "target_stage": null,
+              "repeat_when": null,
+              "exit_when": null,
+              "end_mode": "normal"
+            },
+            {
+              "kind": "action",
+              "stage": "inspect",
+              "name": null,
+              "source_ids": [
+                "s3",
+                "s6"
+              ],
+              "blocks": [],
+              "branches": [],
+              "target_stage": null,
+              "repeat_when": null,
+              "exit_when": null,
+              "end_mode": "normal"
+            }
+          ],
+          "branches": [],
+          "target_stage": "inspect",
+          "repeat_when": "Сохраняются несоответствия",
+          "exit_when": "Нет несоответствий",
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "approve_shipment",
+          "name": null,
+          "source_ids": [
+            "s8"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "package_and_handover",
+          "name": null,
+          "source_ids": [
+            "s9"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "outcome",
+          "stage": null,
+          "name": "Комплект отгружен",
+          "source_ids": [
+            "s10"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        }
+      ],
+      "questions": []
+    },
+    "sources": {
+      "description": "Участники: кладовщик и контролёр качества. Кладовщик формирует комплект товара и передаёт его контролёру качества. Контролёр качества сверяет комплект с заказом. Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику. Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества. Контролёр снова выполняет ту же сверку. При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо. Когда несоответствий нет, контролёр разрешает отгрузку. Затем кладовщик упаковывает комплект и передаёт его перевозчику. Процесс завершается с результатом «Комплект отгружен».\n",
+      "s1": "Участники: кладовщик и контролёр качества.",
+      "s2": "Кладовщик формирует комплект товара и передаёт его контролёру качества.",
+      "s3": "Контролёр качества сверяет комплект с заказом.",
+      "s4": "Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику.",
+      "s5": "Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества.",
+      "s6": "Контролёр снова выполняет ту же сверку.",
+      "s7": "При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо.",
+      "s8": "Когда несоответствий нет, контролёр разрешает отгрузку.",
+      "s9": "Затем кладовщик упаковывает комплект и передаёт его перевозчику.",
+      "s10": "Процесс завершается с результатом «Комплект отгружен»."
+    }
+  },
+  "qa-recovery-20261003-verified-1/40_qa_campaign_parallel/0": {
+    "outline": {
+      "process": true,
+      "reason": null,
+      "title": "Запуск рекламной кампании",
+      "participants": [
+        "Менеджер",
+        "Дизайнер",
+        "Аналитик",
+        "Юрист",
+        "Руководитель"
+      ],
+      "trigger": "Получение запроса на рекламную кампанию",
+      "trigger_source_ids": [
+        "s2"
+      ],
+      "stages": [
+        {
+          "key": "receive_and_register",
+          "name": "Получить запрос и составить задание",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s2"
+          ],
+          "source_action_ids": [
+            "a_f273519a8508f42507dd",
+            "a_2cb94b1bbd1523991932",
+            "a_4d138a6e149357209b62"
+          ]
+        },
+        {
+          "key": "prepare_layout",
+          "name": "Подготовить макеты",
+          "actor": "Дизайнер",
+          "source_ids": [
+            "s4"
+          ],
+          "source_action_ids": [
+            "a_054e16ebb73113de9712"
+          ]
+        },
+        {
+          "key": "forecast_volume",
+          "name": "Рассчитать прогноз охвата",
+          "actor": "Аналитик",
+          "source_ids": [
+            "s5"
+          ],
+          "source_action_ids": [
+            "a_495dbff1be94966b7e39"
+          ]
+        },
+        {
+          "key": "legal_check_initial",
+          "name": "Проверить правовые условия",
+          "actor": "Юрист",
+          "source_ids": [
+            "s6",
+            "s9"
+          ],
+          "source_action_ids": [
+            "a_6990376d9bcfb2ca7971",
+            "a_210c999040301472f3f4"
+          ]
+        },
+        {
+          "key": "record_and_transfer_issues",
+          "name": "Зафиксировать и передать замечания",
+          "actor": "Юрист",
+          "source_ids": [
+            "s7"
+          ],
+          "source_action_ids": [
+            "a_2207553da7f0acbf5104",
+            "a_66bf9c12bccd6ac97815"
+          ]
+        },
+        {
+          "key": "fix_and_resend",
+          "name": "Исправить и направить на повторную проверку",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s8"
+          ],
+          "source_action_ids": [
+            "a_97c7ad93bb4e8a060f4a",
+            "a_211dae1405c230d561c6"
+          ]
+        },
+        {
+          "key": "collect_and_submit",
+          "name": "Собрать результаты и передать руководителю",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s12"
+          ],
+          "source_action_ids": [
+            "a_a4bccc8b8510628d3776",
+            "a_2accc27b2baa406f290c"
+          ]
+        },
+        {
+          "key": "review_and_decide",
+          "name": "Рассмотреть и принять решение",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s13"
+          ],
+          "source_action_ids": [
+            "a_2edec2b250fef0edd3c6",
+            "a_d061382c407b1e7a3871"
+          ]
+        },
+        {
+          "key": "approve_and_publish",
+          "name": "Утвердить и опубликовать кампанию",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s14"
+          ],
+          "source_action_ids": [
+            "a_75ab2ea765bcea658262"
+          ]
+        },
+        {
+          "key": "reject_and_notify",
+          "name": "Отказать и уведомить инициатора",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s15"
+          ],
+          "source_action_ids": [
+            "a_0f72534516b74b253465"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "kind": "action",
+          "stage": "receive_and_register"
+        },
+        {
+          "kind": "parallel",
+          "source_ids": [
+            "s3"
+          ],
+          "branches": [
+            {
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "prepare_layout"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "forecast_volume"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "legal_check_initial"
+                },
+                {
+                  "kind": "decision",
+                  "source_ids": [
+                    "s7",
+                    "s10"
+                  ],
+                  "branches": [
+                    {
+                      "condition": "Есть замечания",
+                      "source_ids": [
+                        "s7"
+                      ],
+                      "blocks": [
+                        {
+                          "kind": "action",
+                          "stage": "record_and_transfer_issues"
+                        },
+                        {
+                          "kind": "action",
+                          "stage": "fix_and_resend"
+                        },
+                        {
+                          "kind": "repeat",
+                          "target_stage": "legal_check_initial",
+                          "repeat_when": "Замечания присутствуют",
+                          "exit_when": "Замечаний нет",
+                          "source_ids": [
+                            "s9"
+                          ],
+                          "blocks": [
+                            {
+                              "kind": "action",
+                              "stage": "record_and_transfer_issues"
+                            },
+                            {
+                              "kind": "action",
+                              "stage": "fix_and_resend"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "condition": "Замечаний нет",
+                      "source_ids": [
+                        "s10"
+                      ],
+                      "blocks": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "action",
+          "stage": "collect_and_submit"
+        },
+        {
+          "kind": "action",
+          "stage": "review_and_decide"
+        },
+        {
+          "kind": "decision",
+          "source_ids": [
+            "s14",
+            "s15"
+          ],
+          "branches": [
+            {
+              "condition": "Согласовано",
+              "source_ids": [
+                "s14"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "approve_and_publish"
+                },
+                {
+                  "kind": "outcome",
+                  "name": "Кампания запущена",
+                  "source_ids": [
+                    "s14"
+                  ]
+                }
+              ]
+            },
+            {
+              "condition": "Отказано",
+              "source_ids": [
+                "s15"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "reject_and_notify"
+                },
+                {
+                  "kind": "outcome",
+                  "name": "Кампания отклонена",
+                  "source_ids": [
+                    "s15"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "sources": {
+      "description": "Участники: менеджер, дизайнер, аналитик, юрист и руководитель. Менеджер получает запрос на рекламную кампанию, регистрирует его и составляет задание. Затем одновременно начинаются три независимые работы. Дизайнер готовит макеты. Аналитик рассчитывает прогноз охвата. Юрист проверяет правовые условия кампании. Если юрист находит замечания, он фиксирует их и передаёт менеджеру. Менеджер исправляет правовые условия и снова направляет их юристу. Юрист повторяет ту же проверку, пока замечания не устранены. Если замечаний нет, юридическая ветвь завершена без дополнительных действий. Пока юрист и менеджер исправляют условия, две другие ветви не запускаются повторно. Только после завершения всех трёх работ менеджер собирает результаты и передаёт руководителю. Руководитель рассматривает результаты и принимает решение. При согласовании руководитель утверждает кампанию, менеджер публикует материалы; процесс завершается «Кампания запущена». При отказе руководитель указывает причину, менеджер уведомляет инициатора; процесс завершается «Кампания отклонена».\n",
+      "s1": "Участники: менеджер, дизайнер, аналитик, юрист и руководитель.",
+      "s2": "Менеджер получает запрос на рекламную кампанию, регистрирует его и составляет задание.",
+      "s3": "Затем одновременно начинаются три независимые работы.",
+      "s4": "Дизайнер готовит макеты.",
+      "s5": "Аналитик рассчитывает прогноз охвата.",
+      "s6": "Юрист проверяет правовые условия кампании.",
+      "s7": "Если юрист находит замечания, он фиксирует их и передаёт менеджеру.",
+      "s8": "Менеджер исправляет правовые условия и снова направляет их юристу.",
+      "s9": "Юрист повторяет ту же проверку, пока замечания не устранены.",
+      "s10": "Если замечаний нет, юридическая ветвь завершена без дополнительных действий.",
+      "s11": "Пока юрист и менеджер исправляют условия, две другие ветви не запускаются повторно.",
+      "s12": "Только после завершения всех трёх работ менеджер собирает результаты и передаёт руководителю.",
+      "s13": "Руководитель рассматривает результаты и принимает решение.",
+      "s14": "При согласовании руководитель утверждает кампанию, менеджер публикует материалы; процесс завершается «Кампания запущена».",
+      "s15": "При отказе руководитель указывает причину, менеджер уведомляет инициатора; процесс завершается «Кампания отклонена»."
+    }
+  },
+  "qa-recovery-20261003-verified-1/40_qa_campaign_parallel/1": {
+    "outline": {
+      "process": true,
+      "reason": null,
+      "title": "Запуск рекламной кампании",
+      "participants": [
+        "Менеджер",
+        "Дизайнер",
+        "Аналитик",
+        "Юрист",
+        "Руководитель"
+      ],
+      "trigger": "Получение запроса на рекламную кампанию",
+      "trigger_source_ids": [
+        "s2"
+      ],
+      "stages": [
+        {
+          "key": "receive_and_register",
+          "name": "Получить запрос и составить задание",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s2"
+          ],
+          "source_action_ids": [
+            "a_f273519a8508f42507dd",
+            "a_2cb94b1bbd1523991932",
+            "a_4d138a6e149357209b62"
+          ]
+        },
+        {
+          "key": "prepare_layout",
+          "name": "Подготовить макеты",
+          "actor": "Дизайнер",
+          "source_ids": [
+            "s4"
+          ],
+          "source_action_ids": [
+            "a_054e16ebb73113de9712"
+          ]
+        },
+        {
+          "key": "forecast_volume",
+          "name": "Рассчитать прогноз охвата",
+          "actor": "Аналитик",
+          "source_ids": [
+            "s5"
+          ],
+          "source_action_ids": [
+            "a_495dbff1be94966b7e39"
+          ]
+        },
+        {
+          "key": "legal_check",
+          "name": "Проверить правовые условия",
+          "actor": "Юрист",
+          "source_ids": [
+            "s6",
+            "s9"
+          ],
+          "source_action_ids": [
+            "a_6990376d9bcfb2ca7971",
+            "a_210c999040301472f3f4"
+          ]
+        },
+        {
+          "key": "record_and_transfer_issues",
+          "name": "Зафиксировать и передать замечания",
+          "actor": "Юрист",
+          "source_ids": [
+            "s7"
+          ],
+          "source_action_ids": [
+            "a_2207553da7f0acbf5104",
+            "a_66bf9c12bccd6ac97815"
+          ]
+        },
+        {
+          "key": "fix_and_resend",
+          "name": "Исправить и направить на повторную проверку",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s8"
+          ],
+          "source_action_ids": [
+            "a_97c7ad93bb4e8a060f4a",
+            "a_211dae1405c230d561c6"
+          ]
+        },
+        {
+          "key": "collect_and_submit",
+          "name": "Собрать результаты и передать руководителю",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s12"
+          ],
+          "source_action_ids": [
+            "a_a4bccc8b8510628d3776",
+            "a_2accc27b2baa406f290c"
+          ]
+        },
+        {
+          "key": "review_and_decide",
+          "name": "Рассмотреть и принять решение",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s13"
+          ],
+          "source_action_ids": [
+            "a_2edec2b250fef0edd3c6",
+            "a_d061382c407b1e7a3871"
+          ]
+        },
+        {
+          "key": "approve_and_publish",
+          "name": "Утвердить и опубликовать кампанию",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s14"
+          ],
+          "source_action_ids": [
+            "a_1829db19b420a444cf59",
+            "a_75ab2ea765bcea658262"
+          ]
+        },
+        {
+          "key": "reject_and_notify",
+          "name": "Отказать и уведомить инициатора",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s15"
+          ],
+          "source_action_ids": [
+            "a_b1cd3de7bb761ef1d3ce",
+            "a_0f72534516b74b253465"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "kind": "action",
+          "stage": "receive_and_register"
+        },
+        {
+          "kind": "parallel",
+          "source_ids": [
+            "s3"
+          ],
+          "branches": [
+            {
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "prepare_layout"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "forecast_volume"
+                }
+              ]
+            },
+            {
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "legal_check"
+                },
+                {
+                  "kind": "decision",
+                  "source_ids": [
+                    "s7",
+                    "s10"
+                  ],
+                  "branches": [
+                    {
+                      "condition": "Есть замечания",
+                      "source_ids": [
+                        "s7"
+                      ],
+                      "blocks": [
+                        {
+                          "kind": "action",
+                          "stage": "record_and_transfer_issues"
+                        },
+                        {
+                          "kind": "action",
+                          "stage": "fix_and_resend"
+                        },
+                        {
+                          "kind": "repeat",
+                          "target_stage": "legal_check",
+                          "repeat_when": "Есть замечания",
+                          "exit_when": "Замечаний нет",
+                          "source_ids": [
+                            "s9"
+                          ],
+                          "blocks": [
+                            {
+                              "kind": "action",
+                              "stage": "record_and_transfer_issues"
+                            },
+                            {
+                              "kind": "action",
+                              "stage": "fix_and_resend"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "condition": "Замечаний нет",
+                      "source_ids": [
+                        "s10"
+                      ],
+                      "blocks": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "action",
+          "stage": "collect_and_submit"
+        },
+        {
+          "kind": "action",
+          "stage": "review_and_decide"
+        },
+        {
+          "kind": "decision",
+          "source_ids": [
+            "s14",
+            "s15"
+          ],
+          "branches": [
+            {
+              "condition": "Согласовано",
+              "source_ids": [
+                "s14"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "approve_and_publish"
+                },
+                {
+                  "kind": "outcome",
+                  "name": "Кампания запущена",
+                  "source_ids": [
+                    "s14"
+                  ]
+                }
+              ]
+            },
+            {
+              "condition": "Отказано",
+              "source_ids": [
+                "s15"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "reject_and_notify"
+                },
+                {
+                  "kind": "outcome",
+                  "name": "Кампания отклонена",
+                  "source_ids": [
+                    "s15"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": []
+    },
+    "sources": {
+      "description": "Участники: менеджер, дизайнер, аналитик, юрист и руководитель. Менеджер получает запрос на рекламную кампанию, регистрирует его и составляет задание. Затем одновременно начинаются три независимые работы. Дизайнер готовит макеты. Аналитик рассчитывает прогноз охвата. Юрист проверяет правовые условия кампании. Если юрист находит замечания, он фиксирует их и передаёт менеджеру. Менеджер исправляет правовые условия и снова направляет их юристу. Юрист повторяет ту же проверку, пока замечания не устранены. Если замечаний нет, юридическая ветвь завершена без дополнительных действий. Пока юрист и менеджер исправляют условия, две другие ветви не запускаются повторно. Только после завершения всех трёх работ менеджер собирает результаты и передаёт руководителю. Руководитель рассматривает результаты и принимает решение. При согласовании руководитель утверждает кампанию, менеджер публикует материалы; процесс завершается «Кампания запущена». При отказе руководитель указывает причину, менеджер уведомляет инициатора; процесс завершается «Кампания отклонена».\n",
+      "s1": "Участники: менеджер, дизайнер, аналитик, юрист и руководитель.",
+      "s2": "Менеджер получает запрос на рекламную кампанию, регистрирует его и составляет задание.",
+      "s3": "Затем одновременно начинаются три независимые работы.",
+      "s4": "Дизайнер готовит макеты.",
+      "s5": "Аналитик рассчитывает прогноз охвата.",
+      "s6": "Юрист проверяет правовые условия кампании.",
+      "s7": "Если юрист находит замечания, он фиксирует их и передаёт менеджеру.",
+      "s8": "Менеджер исправляет правовые условия и снова направляет их юристу.",
+      "s9": "Юрист повторяет ту же проверку, пока замечания не устранены.",
+      "s10": "Если замечаний нет, юридическая ветвь завершена без дополнительных действий.",
+      "s11": "Пока юрист и менеджер исправляют условия, две другие ветви не запускаются повторно.",
+      "s12": "Только после завершения всех трёх работ менеджер собирает результаты и передаёт руководителю.",
+      "s13": "Руководитель рассматривает результаты и принимает решение.",
+      "s14": "При согласовании руководитель утверждает кампанию, менеджер публикует материалы; процесс завершается «Кампания запущена».",
+      "s15": "При отказе руководитель указывает причину, менеджер уведомляет инициатора; процесс завершается «Кампания отклонена»."
+    }
+  },
+  "qa-recovery-20261003-release-3/39_qa_recheck_loop/0": {
+    "outline": {
+      "process": true,
+      "reason": null,
+      "title": "Комплектование и отгрузка товара",
+      "participants": [
+        "Кладовщик",
+        "Контролёр качества"
+      ],
+      "trigger": "Формирование комплекта товара для заказа",
+      "trigger_source_ids": [
+        "s2"
+      ],
+      "stages": [
+        {
+          "key": "form",
+          "name": "Сформировать комплект",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s2"
+          ],
+          "source_action_ids": [
+            "a_65408e6d4219a998af78",
+            "a_b538c5ef372fdb181fda"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "inspect",
+          "name": "Сверить комплект с заказом",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s3",
+            "s6"
+          ],
+          "source_action_ids": [
+            "a_ff4f8045fa61e84da248",
+            "a_7066ad16b0a2f262a13a"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "return",
+          "name": "Вернуть с несоответствиями",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s4"
+          ],
+          "source_action_ids": [
+            "a_6cd6e33ba104bd768253",
+            "a_f507ccc53febdcc2d690"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "correct",
+          "name": "Исправить комплект",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s5"
+          ],
+          "source_action_ids": [
+            "a_24633abbdb29705e3dc6",
+            "a_e5ae0db21bf20dc5ec4f"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "approve",
+          "name": "Разрешить отгрузку",
+          "actor": "Контролёр качества",
+          "source_ids": [
+            "s8"
+          ],
+          "source_action_ids": [
+            "a_da53f7fcdeb3ac6b522f"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "pack",
+          "name": "Упаковать и передать перевозчику",
+          "actor": "Кладовщик",
+          "source_ids": [
+            "s9"
+          ],
+          "source_action_ids": [
+            "a_2ed4cd5e96a63266e0db",
+            "a_0953ce03e4f1ebd34158"
+          ],
+          "task_kind": "task"
+        }
+      ],
+      "blocks": [
+        {
+          "kind": "sequence",
+          "stage": null,
+          "name": null,
+          "source_ids": [
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9"
+          ],
+          "blocks": [
+            {
+              "kind": "action",
+              "stage": "form",
+              "name": null,
+              "source_ids": [],
+              "blocks": [],
+              "branches": [],
+              "target_stage": null,
+              "repeat_when": null,
+              "exit_when": null,
+              "end_mode": "normal"
+            },
+            {
+              "kind": "action",
+              "stage": "inspect",
+              "name": null,
+              "source_ids": [],
+              "blocks": [],
+              "branches": [],
+              "target_stage": null,
+              "repeat_when": null,
+              "exit_when": null,
+              "end_mode": "normal"
+            },
+            {
+              "kind": "decision",
+              "stage": null,
+              "name": "Есть несоответствия?",
+              "source_ids": [
+                "s4",
+                "s7"
+              ],
+              "blocks": [],
+              "branches": [
+                {
+                  "condition": "Есть несоответствия",
+                  "source_ids": [
+                    "s4",
+                    "s7"
+                  ],
+                  "blocks": [
+                    {
+                      "kind": "action",
+                      "stage": "return",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    },
+                    {
+                      "kind": "repeat",
+                      "stage": null,
+                      "name": null,
+                      "source_ids": [
+                        "s5",
+                        "s6",
+                        "s7"
+                      ],
+                      "blocks": [
+                        {
+                          "kind": "action",
+                          "stage": "correct",
+                          "name": null,
+                          "source_ids": [],
+                          "blocks": [],
+                          "branches": [],
+                          "target_stage": null,
+                          "repeat_when": null,
+                          "exit_when": null,
+                          "end_mode": "normal"
+                        },
+                        {
+                          "kind": "action",
+                          "stage": "inspect",
+                          "name": null,
+                          "source_ids": [],
+                          "blocks": [],
+                          "branches": [],
+                          "target_stage": null,
+                          "repeat_when": null,
+                          "exit_when": null,
+                          "end_mode": "normal"
+                        }
+                      ],
+                      "branches": [],
+                      "target_stage": "inspect",
+                      "repeat_when": "Есть несоответствия",
+                      "exit_when": "Нет несоответствий",
+                      "end_mode": "normal"
+                    }
+                  ]
+                },
+                {
+                  "condition": "Нет несоответствий",
+                  "source_ids": [],
+                  "blocks": []
+                }
+              ],
+              "target_stage": null,
+              "repeat_when": null,
+              "exit_when": null,
+              "end_mode": "normal"
+            },
+            {
+              "kind": "action",
+              "stage": "approve",
+              "name": null,
+              "source_ids": [],
+              "blocks": [],
+              "branches": [],
+              "target_stage": null,
+              "repeat_when": null,
+              "exit_when": null,
+              "end_mode": "normal"
+            },
+            {
+              "kind": "action",
+              "stage": "pack",
+              "name": null,
+              "source_ids": [],
+              "blocks": [],
+              "branches": [],
+              "target_stage": null,
+              "repeat_when": null,
+              "exit_when": null,
+              "end_mode": "normal"
+            }
+          ],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "outcome",
+          "stage": null,
+          "name": "Комплект отгружен",
+          "source_ids": [
+            "s10"
+          ],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        }
+      ],
+      "questions": []
+    },
+    "sources": {
+      "description": "Участники: кладовщик и контролёр качества. Кладовщик формирует комплект товара и передаёт его контролёру качества. Контролёр качества сверяет комплект с заказом. Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику. Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества. Контролёр снова выполняет ту же сверку. При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо. Когда несоответствий нет, контролёр разрешает отгрузку. Затем кладовщик упаковывает комплект и передаёт его перевозчику. Процесс завершается с результатом «Комплект отгружен».\n",
+      "s1": "Участники: кладовщик и контролёр качества.",
+      "s2": "Кладовщик формирует комплект товара и передаёт его контролёру качества.",
+      "s3": "Контролёр качества сверяет комплект с заказом.",
+      "s4": "Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику.",
+      "s5": "Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества.",
+      "s6": "Контролёр снова выполняет ту же сверку.",
+      "s7": "При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо.",
+      "s8": "Когда несоответствий нет, контролёр разрешает отгрузку.",
+      "s9": "Затем кладовщик упаковывает комплект и передаёт его перевозчику.",
+      "s10": "Процесс завершается с результатом «Комплект отгружен»."
+    }
+  },
+  "qa-recovery-20261003-release-3/40_qa_campaign_parallel/0": {
+    "outline": {
+      "process": true,
+      "reason": null,
+      "title": "Запуск рекламной кампании",
+      "participants": [
+        "Менеджер",
+        "Дизайнер",
+        "Аналитик",
+        "Юрист",
+        "Руководитель"
+      ],
+      "trigger": "Получение запроса на рекламную кампанию",
+      "trigger_source_ids": [
+        "s2"
+      ],
+      "stages": [
+        {
+          "key": "receive_register_assign",
+          "name": "Получить, зарегистрировать и составить задание",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s2"
+          ],
+          "source_action_ids": [
+            "a_f273519a8508f42507dd",
+            "a_2cb94b1bbd1523991932",
+            "a_4d138a6e149357209b62"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "prepare_layouts",
+          "name": "Подготовить макеты",
+          "actor": "Дизайнер",
+          "source_ids": [
+            "s4"
+          ],
+          "source_action_ids": [
+            "a_054e16ebb73113de9712"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "forecast_reach",
+          "name": "Рассчитать прогноз охвата",
+          "actor": "Аналитик",
+          "source_ids": [
+            "s5"
+          ],
+          "source_action_ids": [
+            "a_495dbff1be94966b7e39"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "legal_review_initial",
+          "name": "Проверить правовые условия",
+          "actor": "Юрист",
+          "source_ids": [
+            "s6"
+          ],
+          "source_action_ids": [
+            "a_6990376d9bcfb2ca7971"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "legal_review_correction",
+          "name": "Исправить и повторно направить правовые условия",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s8"
+          ],
+          "source_action_ids": [
+            "a_97c7ad93bb4e8a060f4a",
+            "a_211dae1405c230d561c6"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "legal_review_resend",
+          "name": "Повторно направить на проверку",
+          "actor": "Юрист",
+          "source_ids": [
+            "s7"
+          ],
+          "source_action_ids": [
+            "a_2207553da7f0acbf5104",
+            "a_66bf9c12bccd6ac97815"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "collect_and_forward",
+          "name": "Собрать результаты и передать руководителю",
+          "actor": "Менеджер",
+          "source_ids": [
+            "s12"
+          ],
+          "source_action_ids": [
+            "a_a4bccc8b8510628d3776",
+            "a_2accc27b2baa406f290c"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "review_and_decide",
+          "name": "Рассмотреть и принять решение",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s13"
+          ],
+          "source_action_ids": [
+            "a_2edec2b250fef0edd3c6",
+            "a_d061382c407b1e7a3871"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "approve_publish",
+          "name": "Утвердить и опубликовать",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s14"
+          ],
+          "source_action_ids": [
+            "a_1829db19b420a444cf59",
+            "a_75ab2ea765bcea658262"
+          ],
+          "task_kind": "task"
+        },
+        {
+          "key": "reject_notify",
+          "name": "Отказать и уведомить",
+          "actor": "Руководитель",
+          "source_ids": [
+            "s15"
+          ],
+          "source_action_ids": [
+            "a_b1cd3de7bb761ef1d3ce",
+            "a_0f72534516b74b253465"
+          ],
+          "task_kind": "task"
+        }
+      ],
+      "blocks": [
+        {
+          "kind": "action",
+          "stage": "receive_register_assign",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "parallel",
+          "stage": null,
+          "name": null,
+          "source_ids": [
+            "s3"
+          ],
+          "blocks": [],
+          "branches": [
+            {
+              "condition": null,
+              "source_ids": [],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "prepare_layouts",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": null,
+              "source_ids": [],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "forecast_reach",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": null,
+              "source_ids": [],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "legal_review_initial",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "repeat",
+                  "stage": null,
+                  "name": null,
+                  "source_ids": [
+                    "s7",
+                    "s8",
+                    "s9"
+                  ],
+                  "blocks": [
+                    {
+                      "kind": "action",
+                      "stage": "legal_review_resend",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    },
+                    {
+                      "kind": "action",
+                      "stage": "legal_review_correction",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    },
+                    {
+                      "kind": "action",
+                      "stage": "legal_review_initial",
+                      "name": null,
+                      "source_ids": [],
+                      "blocks": [],
+                      "branches": [],
+                      "target_stage": null,
+                      "repeat_when": null,
+                      "exit_when": null,
+                      "end_mode": "normal"
+                    }
+                  ],
+                  "branches": [],
+                  "target_stage": "legal_review_initial",
+                  "repeat_when": "Замечания присутствуют",
+                  "exit_when": "Замечаний нет",
+                  "end_mode": "normal"
+                }
+              ]
+            }
+          ],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "action",
+          "stage": "collect_and_forward",
+          "name": null,
+          "source_ids": [],
+          "blocks": [],
+          "branches": [],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        },
+        {
+          "kind": "decision",
+          "stage": null,
+          "name": null,
+          "source_ids": [
+            "s13"
+          ],
+          "blocks": [],
+          "branches": [
+            {
+              "condition": "Согласовано",
+              "source_ids": [
+                "s14"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "approve_publish",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "outcome",
+                  "stage": null,
+                  "name": "Кампания запущена",
+                  "source_ids": [
+                    "s14"
+                  ],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            },
+            {
+              "condition": "Отказано",
+              "source_ids": [
+                "s15"
+              ],
+              "blocks": [
+                {
+                  "kind": "action",
+                  "stage": "reject_notify",
+                  "name": null,
+                  "source_ids": [],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                },
+                {
+                  "kind": "outcome",
+                  "stage": null,
+                  "name": "Кампания отклонена",
+                  "source_ids": [
+                    "s15"
+                  ],
+                  "blocks": [],
+                  "branches": [],
+                  "target_stage": null,
+                  "repeat_when": null,
+                  "exit_when": null,
+                  "end_mode": "normal"
+                }
+              ]
+            }
+          ],
+          "target_stage": null,
+          "repeat_when": null,
+          "exit_when": null,
+          "end_mode": "normal"
+        }
+      ],
+      "questions": []
+    },
+    "sources": {
+      "description": "Участники: менеджер, дизайнер, аналитик, юрист и руководитель. Менеджер получает запрос на рекламную кампанию, регистрирует его и составляет задание. Затем одновременно начинаются три независимые работы. Дизайнер готовит макеты. Аналитик рассчитывает прогноз охвата. Юрист проверяет правовые условия кампании. Если юрист находит замечания, он фиксирует их и передаёт менеджеру. Менеджер исправляет правовые условия и снова направляет их юристу. Юрист повторяет ту же проверку, пока замечания не устранены. Если замечаний нет, юридическая ветвь завершена без дополнительных действий. Пока юрист и менеджер исправляют условия, две другие ветви не запускаются повторно. Только после завершения всех трёх работ менеджер собирает результаты и передаёт руководителю. Руководитель рассматривает результаты и принимает решение. При согласовании руководитель утверждает кампанию, менеджер публикует материалы; процесс завершается «Кампания запущена». При отказе руководитель указывает причину, менеджер уведомляет инициатора; процесс завершается «Кампания отклонена».\n",
+      "s1": "Участники: менеджер, дизайнер, аналитик, юрист и руководитель.",
+      "s2": "Менеджер получает запрос на рекламную кампанию, регистрирует его и составляет задание.",
+      "s3": "Затем одновременно начинаются три независимые работы.",
+      "s4": "Дизайнер готовит макеты.",
+      "s5": "Аналитик рассчитывает прогноз охвата.",
+      "s6": "Юрист проверяет правовые условия кампании.",
+      "s7": "Если юрист находит замечания, он фиксирует их и передаёт менеджеру.",
+      "s8": "Менеджер исправляет правовые условия и снова направляет их юристу.",
+      "s9": "Юрист повторяет ту же проверку, пока замечания не устранены.",
+      "s10": "Если замечаний нет, юридическая ветвь завершена без дополнительных действий.",
+      "s11": "Пока юрист и менеджер исправляют условия, две другие ветви не запускаются повторно.",
+      "s12": "Только после завершения всех трёх работ менеджер собирает результаты и передаёт руководителю.",
+      "s13": "Руководитель рассматривает результаты и принимает решение.",
+      "s14": "При согласовании руководитель утверждает кампанию, менеджер публикует материалы; процесс завершается «Кампания запущена».",
+      "s15": "При отказе руководитель указывает причину, менеджер уведомляет инициатора; процесс завершается «Кампания отклонена»."
+    }
+  }
+}

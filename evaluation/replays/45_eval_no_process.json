@@ -1,0 +1,18 @@
+{
+  "origin": "authored_contract_fixture",
+  "outline": {
+    "process": false,
+    "title": "Нет процесса",
+    "trigger": "Нет процесса",
+    "trigger_source_ids": [
+      "s1"
+    ],
+    "participants": [],
+    "stages": [],
+    "blocks": [],
+    "questions": []
+  },
+  "sources": {
+    "s1": "Сегодня солнечная погода. Мне нравится музыка."
+  }
+}

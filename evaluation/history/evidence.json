@@ -1,0 +1,169 @@
+{
+  "description": "Sanitized transcription of historical reports. Source paths are provenance identifiers, not links to files included in the public snapshot. Private originals remain local. These results were not rerun with live inference.",
+  "experiments": [
+    {
+      "experiment": "requirements-plan",
+      "date": "2026-09-30",
+      "evidence_kind": "historical_report",
+      "source_path_at_audit": "work/archive/repo-hygiene-2026-10-04/examples/generated/ACCEPTANCE_STATUS.md",
+      "source_sha256": "18e0c20022a5a92e272bea82c21276e9b9ec2b33c907c9041806bd231581d2d9",
+      "results": {
+        "late_corporate_attempts": 4,
+        "completed": 0,
+        "live": true,
+        "limitation": "Separate attempts after code changes, not an independent benchmark."
+      }
+    },
+    {
+      "experiment": "xsd-coverage-v4",
+      "date": "2026-10-02",
+      "evidence_kind": "historical_report",
+      "source_path_at_audit": "work/archive/repo-hygiene-2026-10-04/docs/RC_RELEASE_REPORT.md",
+      "source_sha256": "008d599f43fb6d254b890bca94cca89f94628a8207604485764f4a1f05303b3e",
+      "results": {
+        "backend_tests": 174,
+        "prepared_plans_passed": 8,
+        "prepared_plans_total": 8,
+        "live_calls": 0
+      }
+    },
+    {
+      "experiment": "recovery-v5",
+      "date": "2026-10-02",
+      "evidence_kind": "historical_report",
+      "source_path_at_audit": "work/archive/repo-hygiene-2026-10-04/docs/RELEASE_PREPARATION_REPORT.md",
+      "source_sha256": "c1b8659a06480c3e37784686d58c98924825bd98c1a58790c9b66f8445028e6b",
+      "results": {
+        "backend_tests": 209,
+        "prepared_plans_passed": 13,
+        "prepared_plans_total": 13,
+        "live_calls": 0,
+        "compose_backup_restore": "reported PASS on historical images"
+      }
+    },
+    {
+      "experiment": "outline-v6",
+      "date": "2026-10-03",
+      "evidence_kind": "historical_report",
+      "source_path_at_audit": "work/archive/repo-hygiene-2026-10-04/docs/SEMANTIC_STABILIZATION_REPORT.md",
+      "source_sha256": "a3b8866b84b81cf3fd2bab342f30133391ce6001b5f7a6831e92b3034d33b161",
+      "results": {
+        "backend_tests": 248,
+        "last_live_ladder_accepted": 4,
+        "last_live_ladder_draft": 1,
+        "last_live_ladder_total": 5,
+        "composite_findings": 22,
+        "limitation": "Final selected phase; repeated 3/3 success not established."
+      }
+    },
+    {
+      "experiment": "chat-first",
+      "date": "2026-10-03",
+      "evidence_kind": "historical_report",
+      "source_path_at_audit": "work/archive/repo-hygiene-2026-10-04/docs/CHAT_FIRST_IMPLEMENTATION_REPORT.md",
+      "source_sha256": "012dd9ee24d51c2f205b1bad66d0f4bf2f7ac57082a1b95894c1fe5b0214f570",
+      "results": {
+        "backend_tests": 268,
+        "latest_accepted_results": 5,
+        "cases": 5,
+        "iteration_inference_requests": 56,
+        "limitation": "Composite accepted in a later attempt after fixes; not one-shot 5/5."
+      }
+    },
+    {
+      "experiment": "manual-qa-recovery",
+      "date": "2026-10-04",
+      "evidence_kind": "historical_report",
+      "source_path_at_audit": "work/archive/repo-hygiene-2026-10-04/docs/QA_RECOVERY_REPORT.md",
+      "source_sha256": "55e6f527f40ad072f59791e006f1339a5cbf41a864db5b20154de5d92cd8af72",
+      "results": {
+        "backend_tests": 304,
+        "qa_diagrams_finally_verified": 7,
+        "live_chat_checks_passed": 9,
+        "live_chat_checks_total": 9,
+        "resilience_checks_passed": 14,
+        "resilience_checks_total": 14,
+        "limitation": "Includes retries and recovery of existing user jobs; not a fresh first-attempt campaign."
+      }
+    },
+    {
+      "experiment": "zerogpu",
+      "date": "2026-10-04",
+      "evidence_kind": "historical_report",
+      "source_path_at_audit": "work/submission/REPORT.md",
+      "source_sha256": "c53f19cddff609d405e3102d5c5b970e63020a9bf7eb3d180327044075781f6b",
+      "results": {
+        "backend_tests": 397,
+        "model": "Qwen/Qwen3.6-35B-A3B",
+        "approval": "PASS",
+        "parallel": "PASS after connection fix",
+        "progressive": "FAIL first run; recovered DRAFT with 3 semantic issues",
+        "guided": "PASS initial question, not a generated full process"
+      }
+    },
+    {
+      "experiment": "hf-router",
+      "date": "2026-10-04",
+      "evidence_kind": "historical_report",
+      "source_path_at_audit": "work/inference-billing/REPORT.md",
+      "source_sha256": "5150297c4b5ae60b4da4eb98060b623b680d2dd6960a5ac754695c1a60b24270",
+      "results": {
+        "backend_tests": 400,
+        "linear_process_samples": 2,
+        "gpt_oss_generation_seconds": 27.5,
+        "qwen_generation_seconds": 118.94,
+        "limitation": "One linear generation per model; no comparative quality conclusion."
+      }
+    },
+    {
+      "experiment": "portfolio-replay",
+      "date": "2026-10-31",
+      "evidence_kind": "historical_report",
+      "source_path_at_audit": "docs/EVALUATION.md",
+      "source_sha256": "45894b0d51bea5b4aff5a86337c4a9d4334abc89334f3fe1c79750b696bb6214",
+      "results": {
+        "backend_tests": 354,
+        "cases": 12,
+        "historical_model_responses": 2,
+        "authored_contract_fixtures": 10,
+        "model_labels_before": 17,
+        "model_labels_after": 24,
+        "model_labels_total": 28,
+        "contract_labels_before": 85,
+        "contract_labels_after": 58,
+        "contract_labels_total": 86,
+        "live_calls": 0
+      }
+    }
+  ],
+  "short_router_smoke": {
+    "samples": [
+      {
+        "model": "openai/gpt-oss-120b:deepinfra",
+        "seconds": 3.76,
+        "usage": {
+          "prompt_tokens": 64,
+          "total_tokens": 87,
+          "completion_tokens": 23,
+          "estimated_cost": 6.278e-06,
+          "prompt_tokens_details": null
+        }
+      },
+      {
+        "model": "Qwen/Qwen3.6-35B-A3B:deepinfra",
+        "seconds": 1.48,
+        "usage": {
+          "prompt_tokens": 20,
+          "total_tokens": 154,
+          "completion_tokens": 134,
+          "estimated_cost": 0.0001293,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": null
+          }
+        }
+      }
+    ],
+    "cost_unit": "Not recorded in the source artifact; estimated_cost is preserved as reported. These are short responses, not full BPMN generations."
+  }
+}

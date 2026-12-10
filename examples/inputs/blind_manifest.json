@@ -1,0 +1,69 @@
+[
+  {
+    "test": 1,
+    "case": "22_blind_invoice",
+    "sha256": "615758f912d0531019f69f8375327aff2695e1a0254c334744fd532b343e3c7f",
+    "normalized_sha256": "d8f4d05e7dcf88cf7a35c286c8a14f5ecbed2fca76ab06cc7eab92a80cc280da",
+    "expected": {
+      "lanes": 3,
+      "xor": 0,
+      "and_pairs": 0,
+      "outcomes": 1,
+      "critical_actions": [
+        "проверяет указанные позиции"
+      ]
+    }
+  },
+  {
+    "test": 2,
+    "case": "23_blind_access",
+    "sha256": "b42d2edd1859107fdd42d18c79aef153d4e12e081e54fe074b2bbf124a991eed",
+    "normalized_sha256": "4b5948f02815d78408cfaa38441944e654bd177665cbad83a13aabab46617073",
+    "expected": {
+      "lanes": 2,
+      "xor": 1,
+      "and_pairs": 0,
+      "outcomes": 2
+    }
+  },
+  {
+    "test": 3,
+    "case": "24_blind_memo_loop",
+    "sha256": "efe7e4ea4f299013e2d40494b9a2a8107e7cd5e2ab92d3c302830daea7174f97",
+    "normalized_sha256": "36f0150236a9588f15b921c8b1e67b870b6cf2b1a17660789ad2627d4739a233",
+    "expected": {
+      "lanes": 2,
+      "xor": 1,
+      "and_pairs": 0,
+      "outcomes": 1,
+      "review_instances": 1
+    }
+  },
+  {
+    "test": 4,
+    "case": "25_blind_onboarding",
+    "sha256": "91955af26461e88d03f772f646f40434a9a7fc3a65f719d555349917baab3c1f",
+    "normalized_sha256": "63b0a650488353b535879d3a80445caf563982c2bbafb195d63d6f3975a21d2b",
+    "expected": {
+      "lanes": 4,
+      "xor": 0,
+      "and_pairs": 1,
+      "parallel_branches": 3,
+      "outcomes": 1
+    }
+  },
+  {
+    "test": 5,
+    "case": "26_blind_contract",
+    "sha256": "2f7c68a8b5ffde05f8f8e9ee0ad484e7b0dc2daba12efa3600642b03445b4915",
+    "normalized_sha256": "9226771689c10f3e5ef560d2f6f915e1b60945687179bb6ac17fd3628c3880ea",
+    "expected": {
+      "lanes": 4,
+      "xor": 4,
+      "and_pairs": 1,
+      "outcomes": 3,
+      "terminate_outcome": "Договор отклонён из-за отсутствия бюджета",
+      "review_loops": 2
+    }
+  }
+]

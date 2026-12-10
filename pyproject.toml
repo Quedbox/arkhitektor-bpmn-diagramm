@@ -1,0 +1,35 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+include = ["backend/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# These CLI files add backend/ to sys.path before importing application modules.
+"backend/scripts/*.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "backend"
+files = [
+    "backend/app/provider.py",
+    "backend/app/inference.py",
+    "backend/app/bpmn/outline_models.py",
+    "backend/app/bpmn/graph.py",
+    "backend/app/generation_types.py",
+    "backend/evaluation.py",
+    "backend/reporting.py",
+    "backend/offline.py",
+]
+# Start with the inference contracts, representations and evaluation. Imported
+# legacy modules remain visible to mypy, but are not checked as additional roots.
+follow_imports = "silent"
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["defusedxml.*", "lxml.*", "matplotlib.*"]
+ignore_missing_imports = true

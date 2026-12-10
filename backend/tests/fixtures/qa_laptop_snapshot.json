@@ -1,0 +1,1146 @@
+{
+  "bpmn": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\" xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\" xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\" xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\" id=\"Definitions_main\" targetNamespace=\"https://example.local/bpmn\" exporter=\"BPMN Process Architect\" exporterVersion=\"0.1.0\">\n  <bpmn:process id=\"Process_main\" name=\"Выдача ноутбука новому сотруднику\" isExecutable=\"false\">\n    <bpmn:laneSet id=\"LaneSet_main\">\n      <bpmn:lane id=\"Lane_1\" name=\"сотрудник\">\n        <bpmn:flowNodeRef>Task_1</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>Task_2</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>Task_6</bpmn:flowNodeRef>\n      </bpmn:lane>\n      <bpmn:lane id=\"Lane_2\" name=\"специалист\">\n        <bpmn:flowNodeRef>Task_3</bpmn:flowNodeRef>\n        <bpmn:flowNodeRef>Task_4</bpmn:flowNodeRef>\n      </bpmn:lane>\n      <bpmn:lane id=\"Lane_3\" name=\"Кладовщик\">\n        <bpmn:flowNodeRef>Task_5</bpmn:flowNodeRef>\n      </bpmn:lane>\n    </bpmn:laneSet>\n    <bpmn:startEvent id=\"StartEvent_1\" name=\"Сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту\">\n      <bpmn:outgoing>Flow_1</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:endEvent id=\"EndEvent_1\" name=\"Ноутбук выдан\">\n      <bpmn:incoming>Flow_7</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:task id=\"Task_1\" name=\"Создать заявку на ноутбук\">\n      <bpmn:documentation>Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.\nПроцесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.</bpmn:documentation>\n      <bpmn:incoming>Flow_1</bpmn:incoming>\n      <bpmn:outgoing>Flow_2</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:task id=\"Task_2\" name=\"Отправить заявку ИТ-специалисту\">\n      <bpmn:documentation>Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.\nПроцесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.</bpmn:documentation>\n      <bpmn:incoming>Flow_2</bpmn:incoming>\n      <bpmn:outgoing>Flow_3</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:task id=\"Task_3\" name=\"Подобрать ноутбук\">\n      <bpmn:documentation>ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.</bpmn:documentation>\n      <bpmn:incoming>Flow_3</bpmn:incoming>\n      <bpmn:outgoing>Flow_4</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:task id=\"Task_4\" name=\"Передать номер устройства кладовщику\">\n      <bpmn:documentation>ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.</bpmn:documentation>\n      <bpmn:incoming>Flow_4</bpmn:incoming>\n      <bpmn:outgoing>Flow_5</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:task id=\"Task_5\" name=\"Выдать ноутбук сотруднику\">\n      <bpmn:documentation>Кладовщик выдаёт выбранный ноутбук сотруднику.</bpmn:documentation>\n      <bpmn:incoming>Flow_5</bpmn:incoming>\n      <bpmn:outgoing>Flow_6</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:task id=\"Task_6\" name=\"Подтвердить получение ноутбука\">\n      <bpmn:documentation>Сотрудник подтверждает получение.</bpmn:documentation>\n      <bpmn:incoming>Flow_6</bpmn:incoming>\n      <bpmn:outgoing>Flow_7</bpmn:outgoing>\n    </bpmn:task>\n    <bpmn:sequenceFlow id=\"Flow_1\" sourceRef=\"StartEvent_1\" targetRef=\"Task_1\" />\n    <bpmn:sequenceFlow id=\"Flow_2\" sourceRef=\"Task_1\" targetRef=\"Task_2\" />\n    <bpmn:sequenceFlow id=\"Flow_3\" sourceRef=\"Task_2\" targetRef=\"Task_3\" />\n    <bpmn:sequenceFlow id=\"Flow_4\" sourceRef=\"Task_3\" targetRef=\"Task_4\" />\n    <bpmn:sequenceFlow id=\"Flow_5\" sourceRef=\"Task_4\" targetRef=\"Task_5\" />\n    <bpmn:sequenceFlow id=\"Flow_6\" sourceRef=\"Task_5\" targetRef=\"Task_6\" />\n    <bpmn:sequenceFlow id=\"Flow_7\" sourceRef=\"Task_6\" targetRef=\"EndEvent_1\" />\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"BPMNDiagram_Process_main\">\n    <bpmndi:BPMNPlane id=\"BPMNPlane_Process_main\" bpmnElement=\"Process_main\">\n      <bpmndi:BPMNShape id=\"BPMNShape_Lane_1\" bpmnElement=\"Lane_1\" isHorizontal=\"true\">\n        <dc:Bounds x=\"80\" y=\"80\" width=\"1452\" height=\"240\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"BPMNShape_Lane_2\" bpmnElement=\"Lane_2\" isHorizontal=\"true\">\n        <dc:Bounds x=\"80\" y=\"320\" width=\"1452\" height=\"240\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"BPMNShape_Lane_3\" bpmnElement=\"Lane_3\" isHorizontal=\"true\">\n        <dc:Bounds x=\"80\" y=\"560\" width=\"1452\" height=\"240\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"BPMNShape_StartEvent_1\" bpmnElement=\"StartEvent_1\">\n        <dc:Bounds x=\"120\" y=\"102\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"94\" y=\"143\" width=\"88\" height=\"112\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"BPMNShape_EndEvent_1\" bpmnElement=\"EndEvent_1\">\n        <dc:Bounds x=\"1456\" y=\"102\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"1398\" y=\"106\" width=\"53\" height=\"28\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"BPMNShape_Task_1\" bpmnElement=\"Task_1\">\n        <dc:Bounds x=\"256\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"BPMNShape_Task_2\" bpmnElement=\"Task_2\">\n        <dc:Bounds x=\"456\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"BPMNShape_Task_3\" bpmnElement=\"Task_3\">\n        <dc:Bounds x=\"656\" y=\"400\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"BPMNShape_Task_4\" bpmnElement=\"Task_4\">\n        <dc:Bounds x=\"856\" y=\"400\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"BPMNShape_Task_5\" bpmnElement=\"Task_5\">\n        <dc:Bounds x=\"1056\" y=\"640\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"BPMNShape_Task_6\" bpmnElement=\"Task_6\">\n        <dc:Bounds x=\"1256\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNEdge id=\"BPMNEdge_Flow_1\" bpmnElement=\"Flow_1\">\n        <di:waypoint x=\"156\" y=\"120\" />\n        <di:waypoint x=\"306\" y=\"120\" />\n        <di:waypoint x=\"306\" y=\"160\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"BPMNEdge_Flow_2\" bpmnElement=\"Flow_2\">\n        <di:waypoint x=\"356\" y=\"200\" />\n        <di:waypoint x=\"456\" y=\"200\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"BPMNEdge_Flow_3\" bpmnElement=\"Flow_3\">\n        <di:waypoint x=\"556\" y=\"200\" />\n        <di:waypoint x=\"706\" y=\"200\" />\n        <di:waypoint x=\"706\" y=\"400\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"BPMNEdge_Flow_4\" bpmnElement=\"Flow_4\">\n        <di:waypoint x=\"756\" y=\"440\" />\n        <di:waypoint x=\"856\" y=\"440\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"BPMNEdge_Flow_5\" bpmnElement=\"Flow_5\">\n        <di:waypoint x=\"956\" y=\"440\" />\n        <di:waypoint x=\"1106\" y=\"440\" />\n        <di:waypoint x=\"1106\" y=\"640\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"BPMNEdge_Flow_6\" bpmnElement=\"Flow_6\">\n        <di:waypoint x=\"1156\" y=\"680\" />\n        <di:waypoint x=\"1306\" y=\"680\" />\n        <di:waypoint x=\"1306\" y=\"240\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"BPMNEdge_Flow_7\" bpmnElement=\"Flow_7\">\n        <di:waypoint x=\"1356\" y=\"200\" />\n        <di:waypoint x=\"1474\" y=\"200\" />\n        <di:waypoint x=\"1474\" y=\"138\" />\n      </bpmndi:BPMNEdge>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+  "outline": {
+    "process": true,
+    "reason": null,
+    "title": "Выдача ноутбука новому сотруднику",
+    "participants": [
+      "сотрудник",
+      "специалист",
+      "Кладовщик"
+    ],
+    "trigger": "Сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту",
+    "trigger_source_ids": [
+      "s6",
+      "s12"
+    ],
+    "stages": [
+      {
+        "key": "create_request",
+        "name": "Создать заявку на ноутбук",
+        "actor": "сотрудник",
+        "source_ids": [
+          "s6",
+          "s12"
+        ],
+        "source_action_ids": [
+          "a_fbf8633fdeada7424b47",
+          "a_dcdf6fdf647da2533bb7"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "send_request",
+        "name": "Отправить заявку ИТ-специалисту",
+        "actor": "сотрудник",
+        "source_ids": [
+          "s6",
+          "s12"
+        ],
+        "source_action_ids": [
+          "a_cb1aaa287104d1f4a3ad",
+          "a_e6ffad3ad872208f76cc"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "select_device",
+        "name": "Подобрать ноутбук",
+        "actor": "специалист",
+        "source_ids": [
+          "s7",
+          "s13"
+        ],
+        "source_action_ids": [
+          "a_ad0f7fd876e6573ba77e",
+          "a_8bb026a295489fbae55d"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "transfer_info",
+        "name": "Передать номер устройства кладовщику",
+        "actor": "специалист",
+        "source_ids": [
+          "s7",
+          "s13"
+        ],
+        "source_action_ids": [
+          "a_8b8692a6c9b0e34f1482",
+          "a_a7ef7f7c3dc6bb74bea4"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "issue_device",
+        "name": "Выдать ноутбук сотруднику",
+        "actor": "Кладовщик",
+        "source_ids": [
+          "s8",
+          "s14"
+        ],
+        "source_action_ids": [
+          "a_521ca00d8cc7a6baf009",
+          "a_4f9981c8e29e3da2cf29"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "confirm_receipt",
+        "name": "Подтвердить получение ноутбука",
+        "actor": "Сотрудник",
+        "source_ids": [
+          "s9",
+          "s15"
+        ],
+        "source_action_ids": [
+          "a_b28cf47a864a941d7084",
+          "a_24642ab43641e9db3cf1"
+        ],
+        "task_kind": "task"
+      }
+    ],
+    "blocks": [
+      {
+        "kind": "sequence",
+        "stage": null,
+        "name": null,
+        "source_ids": [
+          "s6",
+          "s7",
+          "s8",
+          "s9"
+        ],
+        "blocks": [
+          {
+            "kind": "action",
+            "stage": "create_request",
+            "name": null,
+            "source_ids": [],
+            "blocks": [],
+            "branches": [],
+            "target_stage": null,
+            "repeat_when": null,
+            "exit_when": null,
+            "end_mode": "normal"
+          },
+          {
+            "kind": "action",
+            "stage": "send_request",
+            "name": null,
+            "source_ids": [],
+            "blocks": [],
+            "branches": [],
+            "target_stage": null,
+            "repeat_when": null,
+            "exit_when": null,
+            "end_mode": "normal"
+          },
+          {
+            "kind": "action",
+            "stage": "select_device",
+            "name": null,
+            "source_ids": [],
+            "blocks": [],
+            "branches": [],
+            "target_stage": null,
+            "repeat_when": null,
+            "exit_when": null,
+            "end_mode": "normal"
+          },
+          {
+            "kind": "action",
+            "stage": "transfer_info",
+            "name": null,
+            "source_ids": [],
+            "blocks": [],
+            "branches": [],
+            "target_stage": null,
+            "repeat_when": null,
+            "exit_when": null,
+            "end_mode": "normal"
+          },
+          {
+            "kind": "action",
+            "stage": "issue_device",
+            "name": null,
+            "source_ids": [],
+            "blocks": [],
+            "branches": [],
+            "target_stage": null,
+            "repeat_when": null,
+            "exit_when": null,
+            "end_mode": "normal"
+          },
+          {
+            "kind": "action",
+            "stage": "confirm_receipt",
+            "name": null,
+            "source_ids": [],
+            "blocks": [],
+            "branches": [],
+            "target_stage": null,
+            "repeat_when": null,
+            "exit_when": null,
+            "end_mode": "normal"
+          }
+        ],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "outcome",
+        "stage": null,
+        "name": "Ноутбук выдан",
+        "source_ids": [
+          "s10",
+          "s16"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      }
+    ],
+    "questions": []
+  },
+  "requirements": {
+    "process": true,
+    "reason": null,
+    "participants": [
+      "сотрудник",
+      "специалист",
+      "Кладовщик"
+    ],
+    "items": [
+      {
+        "id": "r1",
+        "kind": "trigger",
+        "text": "Сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту",
+        "actor": null,
+        "actor_id": null,
+        "repeat_of": null,
+        "quote": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "source_id": "s6",
+        "source_ids": [],
+        "source_action_ids": [],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r2",
+        "kind": "action",
+        "text": "Хочу описать выдачу ноутбука новому сотруднику.",
+        "actor": null,
+        "actor_id": null,
+        "repeat_of": null,
+        "quote": "Хочу описать выдачу ноутбука новому сотруднику.",
+        "source_id": "s1",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_e198622deafb35e3ac0d"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r3",
+        "kind": "action",
+        "text": "Кто инициирует выдачу ноутбука?",
+        "actor": null,
+        "actor_id": null,
+        "repeat_of": null,
+        "quote": "Кто инициирует выдачу ноутбука?",
+        "source_id": "s2",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_0e6879f29f1de19eb963"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r4",
+        "kind": "action",
+        "text": "Какое первое забирающее действие вы ожидаете?",
+        "actor": null,
+        "actor_id": null,
+        "repeat_of": null,
+        "quote": "Какое первое забирающее действие вы ожидаете?",
+        "source_id": "s3",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_2544b8f823bbdf873b63"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r5",
+        "kind": "fact",
+        "text": "Ответ: Участвуют сотрудник, ИТ-специалист и кладовщик.",
+        "actor": null,
+        "actor_id": null,
+        "repeat_of": null,
+        "quote": "Ответ: Участвуют сотрудник, ИТ-специалист и кладовщик.",
+        "source_id": "s4",
+        "source_ids": [],
+        "source_action_ids": [],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r6",
+        "kind": "action",
+        "text": "Какие два действия точно должны присутствовать в процессе (и в какой последовательности)?",
+        "actor": null,
+        "actor_id": null,
+        "repeat_of": null,
+        "quote": "Какие два действия точно должны присутствовать в процессе (и в какой последовательности)?",
+        "source_id": "s5",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_f3b8b30258814d9c879d"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r7",
+        "kind": "action",
+        "text": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "actor": "сотрудник",
+        "actor_id": "p_d611bc3946057d9f",
+        "repeat_of": null,
+        "quote": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "source_id": "s6",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_fbf8633fdeada7424b47"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r8",
+        "kind": "action",
+        "text": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "actor": "сотрудник",
+        "actor_id": "p_d611bc3946057d9f",
+        "repeat_of": null,
+        "quote": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "source_id": "s6",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_cb1aaa287104d1f4a3ad"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r9",
+        "kind": "action",
+        "text": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "actor": "специалист",
+        "actor_id": "p_2194d3150d20c058",
+        "repeat_of": null,
+        "quote": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "source_id": "s7",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_ad0f7fd876e6573ba77e"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r10",
+        "kind": "action",
+        "text": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "actor": "специалист",
+        "actor_id": "p_2194d3150d20c058",
+        "repeat_of": null,
+        "quote": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "source_id": "s7",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_8b8692a6c9b0e34f1482"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r11",
+        "kind": "action",
+        "text": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+        "actor": "Кладовщик",
+        "actor_id": "p_81e821a7f11ebe51",
+        "repeat_of": null,
+        "quote": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+        "source_id": "s8",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_521ca00d8cc7a6baf009"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r12",
+        "kind": "action",
+        "text": "Сотрудник подтверждает получение.",
+        "actor": "сотрудник",
+        "actor_id": "p_d611bc3946057d9f",
+        "repeat_of": null,
+        "quote": "Сотрудник подтверждает получение.",
+        "source_id": "s9",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_b28cf47a864a941d7084"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r13",
+        "kind": "action",
+        "text": "В этом процессе нет согласования, оплаты и альтернативных ветвей.",
+        "actor": null,
+        "actor_id": null,
+        "repeat_of": null,
+        "quote": "В этом процессе нет согласования, оплаты и альтернативных ветвей.",
+        "source_id": "s11",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_28b3d851920d57a5bcb9"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r14",
+        "kind": "action",
+        "text": "Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "actor": "сотрудник",
+        "actor_id": "p_d611bc3946057d9f",
+        "repeat_of": null,
+        "quote": "Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "source_id": "s12",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_dcdf6fdf647da2533bb7"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r15",
+        "kind": "action",
+        "text": "Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "actor": "сотрудник",
+        "actor_id": "p_d611bc3946057d9f",
+        "repeat_of": null,
+        "quote": "Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "source_id": "s12",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_e6ffad3ad872208f76cc"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r16",
+        "kind": "action",
+        "text": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "actor": "специалист",
+        "actor_id": "p_2194d3150d20c058",
+        "repeat_of": null,
+        "quote": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "source_id": "s13",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_8bb026a295489fbae55d"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r17",
+        "kind": "action",
+        "text": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "actor": "специалист",
+        "actor_id": "p_2194d3150d20c058",
+        "repeat_of": null,
+        "quote": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "source_id": "s13",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_a7ef7f7c3dc6bb74bea4"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r18",
+        "kind": "action",
+        "text": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+        "actor": "Кладовщик",
+        "actor_id": "p_81e821a7f11ebe51",
+        "repeat_of": null,
+        "quote": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+        "source_id": "s14",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_4f9981c8e29e3da2cf29"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r19",
+        "kind": "action",
+        "text": "Сотрудник подтверждает получение.",
+        "actor": "сотрудник",
+        "actor_id": "p_d611bc3946057d9f",
+        "repeat_of": null,
+        "quote": "Сотрудник подтверждает получение.",
+        "source_id": "s15",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_24642ab43641e9db3cf1"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r20",
+        "kind": "action",
+        "text": "В этом процессе нет согласования, оплаты и альтернативных ветвей.",
+        "actor": null,
+        "actor_id": null,
+        "repeat_of": null,
+        "quote": "В этом процессе нет согласования, оплаты и альтернативных ветвей.",
+        "source_id": "s17",
+        "source_ids": [],
+        "source_action_ids": [
+          "a_32ba4b230547c3b26d2c"
+        ],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r21",
+        "kind": "outcome",
+        "text": "Ноутбук выдан",
+        "actor": null,
+        "actor_id": null,
+        "repeat_of": null,
+        "quote": "После подтверждения процесс завершается с результатом «Ноутбук выдан».",
+        "source_id": "s10",
+        "source_ids": [],
+        "source_action_ids": [],
+        "refs": [],
+        "value": null
+      },
+      {
+        "id": "r22",
+        "kind": "outcome",
+        "text": "Ноутбук выдан",
+        "actor": null,
+        "actor_id": null,
+        "repeat_of": null,
+        "quote": "После подтверждения процесс завершается с результатом «Ноутбук выдан».",
+        "source_id": "s16",
+        "source_ids": [],
+        "source_action_ids": [],
+        "refs": [],
+        "value": null
+      }
+    ],
+    "questions": []
+  },
+  "plan": {
+    "title": "Выдача ноутбука новому сотруднику",
+    "start_event": "Сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту",
+    "start_evidence": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+    "start_requirement_ids": [
+      "r1"
+    ],
+    "lanes": [
+      "сотрудник",
+      "специалист",
+      "Кладовщик"
+    ],
+    "actor_aliases": {
+      "Сотрудник": "сотрудник"
+    },
+    "nodes": [
+      {
+        "id": "n1",
+        "name": "Создать заявку на ноутбук",
+        "kind": "task",
+        "actor": "сотрудник",
+        "actor_id": "p_d611bc3946057d9f",
+        "semantic_stage_id": "create_request",
+        "source_action_ids": [
+          "a_fbf8633fdeada7424b47",
+          "a_dcdf6fdf647da2533bb7"
+        ],
+        "evidence": [
+          "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту."
+        ],
+        "requirement_ids": [
+          "r7",
+          "r14"
+        ],
+        "documentation": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.\nПроцесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "action_evidence": {
+          "r7": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+          "r14": "Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту."
+        },
+        "end_mode": "normal"
+      },
+      {
+        "id": "n2",
+        "name": "Отправить заявку ИТ-специалисту",
+        "kind": "task",
+        "actor": "сотрудник",
+        "actor_id": "p_d611bc3946057d9f",
+        "semantic_stage_id": "send_request",
+        "source_action_ids": [
+          "a_cb1aaa287104d1f4a3ad",
+          "a_e6ffad3ad872208f76cc"
+        ],
+        "evidence": [
+          "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту."
+        ],
+        "requirement_ids": [
+          "r8",
+          "r15"
+        ],
+        "documentation": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.\nПроцесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "action_evidence": {
+          "r8": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+          "r15": "Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту."
+        },
+        "end_mode": "normal"
+      },
+      {
+        "id": "n3",
+        "name": "Подобрать ноутбук",
+        "kind": "task",
+        "actor": "специалист",
+        "actor_id": "p_2194d3150d20c058",
+        "semantic_stage_id": "select_device",
+        "source_action_ids": [
+          "a_ad0f7fd876e6573ba77e",
+          "a_8bb026a295489fbae55d"
+        ],
+        "evidence": [
+          "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику."
+        ],
+        "requirement_ids": [
+          "r9",
+          "r16"
+        ],
+        "documentation": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "action_evidence": {
+          "r9": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+          "r16": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику."
+        },
+        "end_mode": "normal"
+      },
+      {
+        "id": "n4",
+        "name": "Передать номер устройства кладовщику",
+        "kind": "task",
+        "actor": "специалист",
+        "actor_id": "p_2194d3150d20c058",
+        "semantic_stage_id": "transfer_info",
+        "source_action_ids": [
+          "a_8b8692a6c9b0e34f1482",
+          "a_a7ef7f7c3dc6bb74bea4"
+        ],
+        "evidence": [
+          "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику."
+        ],
+        "requirement_ids": [
+          "r10",
+          "r17"
+        ],
+        "documentation": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "action_evidence": {
+          "r10": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+          "r17": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику."
+        },
+        "end_mode": "normal"
+      },
+      {
+        "id": "n5",
+        "name": "Выдать ноутбук сотруднику",
+        "kind": "task",
+        "actor": "Кладовщик",
+        "actor_id": "p_81e821a7f11ebe51",
+        "semantic_stage_id": "issue_device",
+        "source_action_ids": [
+          "a_521ca00d8cc7a6baf009",
+          "a_4f9981c8e29e3da2cf29"
+        ],
+        "evidence": [
+          "Кладовщик выдаёт выбранный ноутбук сотруднику."
+        ],
+        "requirement_ids": [
+          "r11",
+          "r18"
+        ],
+        "documentation": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+        "action_evidence": {
+          "r11": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+          "r18": "Кладовщик выдаёт выбранный ноутбук сотруднику."
+        },
+        "end_mode": "normal"
+      },
+      {
+        "id": "n6",
+        "name": "Подтвердить получение ноутбука",
+        "kind": "task",
+        "actor": "сотрудник",
+        "actor_id": "p_d611bc3946057d9f",
+        "semantic_stage_id": "confirm_receipt",
+        "source_action_ids": [
+          "a_b28cf47a864a941d7084",
+          "a_24642ab43641e9db3cf1"
+        ],
+        "evidence": [
+          "Сотрудник подтверждает получение."
+        ],
+        "requirement_ids": [
+          "r12",
+          "r19"
+        ],
+        "documentation": "Сотрудник подтверждает получение.",
+        "action_evidence": {
+          "r12": "Сотрудник подтверждает получение.",
+          "r19": "Сотрудник подтверждает получение."
+        },
+        "end_mode": "normal"
+      },
+      {
+        "id": "n7",
+        "name": "Ноутбук выдан",
+        "kind": "endEvent",
+        "actor": null,
+        "actor_id": null,
+        "semantic_stage_id": null,
+        "source_action_ids": [],
+        "evidence": [
+          "После подтверждения процесс завершается с результатом «Ноутбук выдан»."
+        ],
+        "requirement_ids": [
+          "r21"
+        ],
+        "documentation": null,
+        "action_evidence": {},
+        "end_mode": "normal"
+      }
+    ],
+    "flows": [
+      {
+        "source": "start",
+        "target": "n1",
+        "condition": null,
+        "evidence": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "requirement_ids": []
+      },
+      {
+        "source": "n1",
+        "target": "n2",
+        "condition": null,
+        "evidence": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+        "requirement_ids": []
+      },
+      {
+        "source": "n2",
+        "target": "n3",
+        "condition": null,
+        "evidence": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "requirement_ids": []
+      },
+      {
+        "source": "n3",
+        "target": "n4",
+        "condition": null,
+        "evidence": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+        "requirement_ids": []
+      },
+      {
+        "source": "n4",
+        "target": "n5",
+        "condition": null,
+        "evidence": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+        "requirement_ids": []
+      },
+      {
+        "source": "n5",
+        "target": "n6",
+        "condition": null,
+        "evidence": "Сотрудник подтверждает получение.",
+        "requirement_ids": []
+      },
+      {
+        "source": "n6",
+        "target": "n7",
+        "condition": null,
+        "evidence": "После подтверждения процесс завершается с результатом «Ноутбук выдан».",
+        "requirement_ids": []
+      }
+    ]
+  },
+  "sources": {
+    "description": "Хочу описать выдачу ноутбука новому сотруднику.\n\nКто инициирует выдачу ноутбука? Какое первое забирающее действие вы ожидаете? Ответ: Участвуют сотрудник, ИТ-специалист и кладовщик.\nКакие два действия точно должны присутствовать в процессе (и в какой последовательности)? Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту. ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику. Кладовщик выдаёт выбранный ноутбук сотруднику. Сотрудник подтверждает получение. После подтверждения процесс завершается с результатом «Ноутбук выдан». В этом процессе нет согласования, оплаты и альтернативных ветвей.\nПроцесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту. ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику. Кладовщик выдаёт выбранный ноутбук сотруднику. Сотрудник подтверждает получение. После подтверждения процесс завершается с результатом «Ноутбук выдан». В этом процессе нет согласования, оплаты и альтернативных ветвей.",
+    "s1": "Хочу описать выдачу ноутбука новому сотруднику.",
+    "s2": "Кто инициирует выдачу ноутбука?",
+    "s3": "Какое первое забирающее действие вы ожидаете?",
+    "s4": "Ответ: Участвуют сотрудник, ИТ-специалист и кладовщик.",
+    "s5": "Какие два действия точно должны присутствовать в процессе (и в какой последовательности)?",
+    "s6": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+    "s7": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+    "s8": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+    "s9": "Сотрудник подтверждает получение.",
+    "s10": "После подтверждения процесс завершается с результатом «Ноутбук выдан».",
+    "s11": "В этом процессе нет согласования, оплаты и альтернативных ветвей.",
+    "s12": "Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+    "s13": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+    "s14": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+    "s15": "Сотрудник подтверждает получение.",
+    "s16": "После подтверждения процесс завершается с результатом «Ноутбук выдан».",
+    "s17": "В этом процессе нет согласования, оплаты и альтернативных ветвей."
+  },
+  "compiler_issues": [],
+  "semantic_issues": [
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+      "source_id": "s6",
+      "requirement_ids": [
+        "r7"
+      ],
+      "node_ids": [
+        "n1"
+      ],
+      "element_ids": [
+        "Task_1"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+      "source_id": "s12",
+      "requirement_ids": [
+        "r14"
+      ],
+      "node_ids": [
+        "n1"
+      ],
+      "element_ids": [
+        "Task_1"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "Ответ: Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+      "source_id": "s6",
+      "requirement_ids": [
+        "r8"
+      ],
+      "node_ids": [
+        "n2"
+      ],
+      "element_ids": [
+        "Task_2"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту.",
+      "source_id": "s12",
+      "requirement_ids": [
+        "r15"
+      ],
+      "node_ids": [
+        "n2"
+      ],
+      "element_ids": [
+        "Task_2"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+      "source_id": "s7",
+      "requirement_ids": [
+        "r9"
+      ],
+      "node_ids": [
+        "n3"
+      ],
+      "element_ids": [
+        "Task_3"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+      "source_id": "s13",
+      "requirement_ids": [
+        "r16"
+      ],
+      "node_ids": [
+        "n3"
+      ],
+      "element_ids": [
+        "Task_3"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+      "source_id": "s7",
+      "requirement_ids": [
+        "r10"
+      ],
+      "node_ids": [
+        "n4"
+      ],
+      "element_ids": [
+        "Task_4"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+      "source_id": "s13",
+      "requirement_ids": [
+        "r17"
+      ],
+      "node_ids": [
+        "n4"
+      ],
+      "element_ids": [
+        "Task_4"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+      "source_id": "s8",
+      "requirement_ids": [
+        "r11"
+      ],
+      "node_ids": [
+        "n5"
+      ],
+      "element_ids": [
+        "Task_5"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "Кладовщик выдаёт выбранный ноутбук сотруднику.",
+      "source_id": "s14",
+      "requirement_ids": [
+        "r18"
+      ],
+      "node_ids": [
+        "n5"
+      ],
+      "element_ids": [
+        "Task_5"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "Сотрудник подтверждает получение.",
+      "source_id": "s9",
+      "requirement_ids": [
+        "r12"
+      ],
+      "node_ids": [
+        "n6"
+      ],
+      "element_ids": [
+        "Task_6"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Aggregation evidence or semantic stage boundaries are unconfirmed",
+      "quote": "Сотрудник подтверждает получение.",
+      "source_id": "s15",
+      "requirement_ids": [
+        "r19"
+      ],
+      "node_ids": [
+        "n6"
+      ],
+      "element_ids": [
+        "Task_6"
+      ],
+      "anchor_is_context": false,
+      "confirmation": "unconfirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Requirement has no matching element",
+      "quote": "Хочу описать выдачу ноутбука новому сотруднику.",
+      "source_id": "s1",
+      "requirement_ids": [
+        "r2"
+      ],
+      "node_ids": [],
+      "element_ids": [],
+      "anchor_is_context": true,
+      "confirmation": "confirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Requirement has no matching element",
+      "quote": "Кто инициирует выдачу ноутбука?",
+      "source_id": "s2",
+      "requirement_ids": [
+        "r3"
+      ],
+      "node_ids": [],
+      "element_ids": [],
+      "anchor_is_context": true,
+      "confirmation": "confirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Requirement has no matching element",
+      "quote": "Какое первое забирающее действие вы ожидаете?",
+      "source_id": "s3",
+      "requirement_ids": [
+        "r4"
+      ],
+      "node_ids": [],
+      "element_ids": [],
+      "anchor_is_context": true,
+      "confirmation": "confirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Requirement has no matching element",
+      "quote": "Какие два действия точно должны присутствовать в процессе (и в какой последовательности)?",
+      "source_id": "s5",
+      "requirement_ids": [
+        "r6"
+      ],
+      "node_ids": [],
+      "element_ids": [],
+      "anchor_is_context": true,
+      "confirmation": "confirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Requirement has no matching element",
+      "quote": "В этом процессе нет согласования, оплаты и альтернативных ветвей.",
+      "source_id": "s11",
+      "requirement_ids": [
+        "r13"
+      ],
+      "node_ids": [],
+      "element_ids": [],
+      "anchor_is_context": true,
+      "confirmation": "confirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Requirement has no matching element",
+      "quote": "В этом процессе нет согласования, оплаты и альтернативных ветвей.",
+      "source_id": "s17",
+      "requirement_ids": [
+        "r20"
+      ],
+      "node_ids": [],
+      "element_ids": [],
+      "anchor_is_context": true,
+      "confirmation": "confirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "Requirement has no matching element",
+      "quote": "После подтверждения процесс завершается с результатом «Ноутбук выдан».",
+      "source_id": "s16",
+      "requirement_ids": [
+        "r22"
+      ],
+      "node_ids": [],
+      "element_ids": [],
+      "anchor_is_context": true,
+      "confirmation": "confirmed"
+    },
+    {
+      "kind": "missing_action",
+      "explanation": "В процессе отсутствует явное действие по проверке заявки или одобрению со стороны ИТ-специалиста перед подбором ноутбука. Согласно описанию, сотрудник отправляет заявку, и сразу идёт подбор ноутбука — это нарушает логику: заявка должна быть сначала рассмотрена/одобрена.",
+      "element_ids": [
+        "Task_2",
+        "Task_3"
+      ],
+      "quote": "Процесс начинается, когда сотрудник создаёт заявку на ноутбук и отправляет её ИТ-специалисту. ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+      "confirmation": "unconfirmed",
+      "anchor_is_context": false
+    },
+    {
+      "kind": "wrong_actor",
+      "explanation": "В lane 'сотрудник' указано действие 'Task_2: Отправить заявку ИТ-специалисту', но в lane 'специалист' отсутствует действие по получению заявки. Это нарушает распределение ролей: получение заявки должно быть зафиксировано как действие специалиста.",
+      "element_ids": [
+        "Task_2",
+        "Task_3"
+      ],
+      "quote": "ИТ-специалист подбирает ноутбук и передаёт номер устройства кладовщику.",
+      "confirmation": "unconfirmed",
+      "anchor_is_context": false
+    }
+  ],
+  "semantic_hash": "ace8555e9cf894c532abcfa4f778a1e53a59b5cd668742cef32ba8761464c04d"
+}

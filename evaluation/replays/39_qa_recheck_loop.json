@@ -1,0 +1,205 @@
+{
+  "outline": {
+    "process": true,
+    "reason": null,
+    "title": "Формирование и отгрузка комплекта",
+    "participants": [
+      "Кладовщик",
+      "Контролёр качества"
+    ],
+    "trigger": "Формирование комплекта товара",
+    "trigger_source_ids": [
+      "s2"
+    ],
+    "stages": [
+      {
+        "key": "form_set",
+        "name": "Формирование комплекта",
+        "actor": "Кладовщик",
+        "source_ids": [
+          "s2"
+        ],
+        "source_action_ids": [
+          "a_65408e6d4219a998af78",
+          "a_b538c5ef372fdb181fda"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "inspect",
+        "name": "Сверка комплекта",
+        "actor": "Контролёр качества",
+        "source_ids": [
+          "s3",
+          "s6"
+        ],
+        "source_action_ids": [
+          "a_ff4f8045fa61e84da248",
+          "a_7066ad16b0a2f262a13a"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "record_and_return_erroneous",
+        "name": "Фиксация и возврат ошибок",
+        "actor": "Контролёр качества",
+        "source_ids": [
+          "s4"
+        ],
+        "source_action_ids": [
+          "a_6cd6e33ba104bd768253",
+          "a_f507ccc53febdcc2d690"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "replace_erroneous_and_resend",
+        "name": "Замена ошибочных позиций и повторная передача",
+        "actor": "Кладовщик",
+        "source_ids": [
+          "s5"
+        ],
+        "source_action_ids": [
+          "a_24633abbdb29705e3dc6",
+          "a_e5ae0db21bf20dc5ec4f"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "approve_shipment",
+        "name": "Разрешение отгрузки",
+        "actor": "Контролёр качества",
+        "source_ids": [
+          "s8"
+        ],
+        "source_action_ids": [
+          "a_da53f7fcdeb3ac6b522f"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "pack_and_dispatch",
+        "name": "Упаковка и передача перевозчику",
+        "actor": "Кладовщик",
+        "source_ids": [
+          "s9"
+        ],
+        "source_action_ids": [
+          "a_2ed4cd5e96a63266e0db",
+          "a_0953ce03e4f1ebd34158"
+        ],
+        "task_kind": "task"
+      }
+    ],
+    "blocks": [
+      {
+        "kind": "action",
+        "stage": "form_set",
+        "name": null,
+        "source_ids": [],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "repeat",
+        "stage": null,
+        "name": null,
+        "source_ids": [
+          "s4",
+          "s5",
+          "s6",
+          "s7"
+        ],
+        "blocks": [
+          {
+            "kind": "action",
+            "stage": "record_and_return_erroneous",
+            "name": null,
+            "source_ids": [],
+            "blocks": [],
+            "branches": [],
+            "target_stage": null,
+            "repeat_when": null,
+            "exit_when": null,
+            "end_mode": "normal"
+          },
+          {
+            "kind": "action",
+            "stage": "replace_erroneous_and_resend",
+            "name": null,
+            "source_ids": [],
+            "blocks": [],
+            "branches": [],
+            "target_stage": null,
+            "repeat_when": null,
+            "exit_when": null,
+            "end_mode": "normal"
+          }
+        ],
+        "branches": [],
+        "target_stage": "inspect",
+        "repeat_when": "Остаются несоответствия",
+        "exit_when": "Нет несоответствий",
+        "end_mode": "normal"
+      },
+      {
+        "kind": "action",
+        "stage": "approve_shipment",
+        "name": null,
+        "source_ids": [],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "action",
+        "stage": "pack_and_dispatch",
+        "name": null,
+        "source_ids": [],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "outcome",
+        "stage": null,
+        "name": "Комплект отгружен",
+        "source_ids": [
+          "s10"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      }
+    ],
+    "questions": []
+  },
+  "sources": {
+    "description": "Участники: кладовщик и контролёр качества. Кладовщик формирует комплект товара и передаёт его контролёру качества. Контролёр качества сверяет комплект с заказом. Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику. Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества. Контролёр снова выполняет ту же сверку. При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо. Когда несоответствий нет, контролёр разрешает отгрузку. Затем кладовщик упаковывает комплект и передаёт его перевозчику. Процесс завершается с результатом «Комплект отгружен».\n",
+    "s1": "Участники: кладовщик и контролёр качества.",
+    "s2": "Кладовщик формирует комплект товара и передаёт его контролёру качества.",
+    "s3": "Контролёр качества сверяет комплект с заказом.",
+    "s4": "Если есть несоответствия, контролёр фиксирует их и возвращает комплект кладовщику.",
+    "s5": "Кладовщик заменяет ошибочные позиции и снова передаёт тот же комплект контролёру качества.",
+    "s6": "Контролёр снова выполняет ту же сверку.",
+    "s7": "При оставшихся несоответствиях исправление и повторная сверка повторяются столько раз, сколько необходимо.",
+    "s8": "Когда несоответствий нет, контролёр разрешает отгрузку.",
+    "s9": "Затем кладовщик упаковывает комплект и передаёт его перевозчику.",
+    "s10": "Процесс завершается с результатом «Комплект отгружен»."
+  },
+  "origin": "historical_model_response",
+  "description": "Copied verbatim outline and sources from backend/tests/fixtures/qa_repeat_outlines.json; model/prompt metadata was not recorded."
+}

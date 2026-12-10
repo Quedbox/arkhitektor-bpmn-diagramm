@@ -1,0 +1,16 @@
+services:
+  api:
+    environment:
+      MODEL_PROVIDER: ollama
+      OLLAMA_MODEL: ${OLLAMA_MODEL:?Set OLLAMA_MODEL to an installed local model}
+      OLLAMA_URL: http://ollama:11434
+      PRIVACY_MODE: local_only
+  ollama:
+    image: ollama/ollama:latest
+    volumes: ["ollama:/root/.ollama"]
+networks:
+  default:
+    internal: true
+volumes:
+  ollama:
+    name: bpmn_portfolio_ollama

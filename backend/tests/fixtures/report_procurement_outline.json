@@ -1,0 +1,318 @@
+{
+  "outline": {
+    "process": true,
+    "reason": null,
+    "title": "Согласование заявки на закупку оборудования",
+    "participants": [
+      "сотрудник отдела",
+      "руководитель",
+      "специалист по закупкам"
+    ],
+    "trigger": "Сотрудник отдела формирует заявку",
+    "trigger_source_ids": [
+      "s2"
+    ],
+    "stages": [
+      {
+        "key": "prepare_form",
+        "name": "Формирование заявки",
+        "actor": "сотрудник отдела",
+        "source_ids": [
+          "s2"
+        ],
+        "source_action_ids": [
+          "a_12f44aa920d971921997"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "send_to_manager",
+        "name": "Отправка заявки руководителю",
+        "actor": "сотрудник отдела",
+        "source_ids": [
+          "s2"
+        ],
+        "source_action_ids": [
+          "a_5f6c697fefdc92d7509a"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "manager_approval",
+        "name": "Согласование заявки руководителем",
+        "actor": "руководитель",
+        "source_ids": [
+          "s5"
+        ],
+        "source_action_ids": [
+          "a_27c044454a894f45a074"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "transfer_to_specialist",
+        "name": "Передача заявки специалисту по закупкам",
+        "actor": "заявка",
+        "source_ids": [
+          "s3"
+        ],
+        "source_action_ids": [],
+        "task_kind": "task"
+      },
+      {
+        "key": "specialist_check",
+        "name": "Проверка заявки специалистом",
+        "actor": "специалист по закупкам",
+        "source_ids": [
+          "s6"
+        ],
+        "source_action_ids": [
+          "a_e336a29a46cf5ae0c566"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "order_creation",
+        "name": "Оформление заказа",
+        "actor": "специалист по закупкам",
+        "source_ids": [
+          "s7"
+        ],
+        "source_action_ids": [
+          "a_aa59efcf8071a739a818"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "return_to_employee",
+        "name": "Возврат заявки сотруднику отдела",
+        "actor": "специалист по закупкам",
+        "source_ids": [
+          "s8"
+        ],
+        "source_action_ids": [
+          "a_23ed9afeb6507f04a757"
+        ],
+        "task_kind": "task"
+      },
+      {
+        "key": "employee_correction",
+        "name": "Исправление и повторная отправка заявки",
+        "actor": "Сотрудник отдела",
+        "source_ids": [
+          "s9"
+        ],
+        "source_action_ids": [
+          "a_9900197efed120f611c0",
+          "a_4b80d1a83f840c2431fa"
+        ],
+        "task_kind": "task"
+      }
+    ],
+    "blocks": [
+      {
+        "kind": "action",
+        "stage": "prepare_form",
+        "name": null,
+        "source_ids": [
+          "s2"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "action",
+        "stage": "send_to_manager",
+        "name": null,
+        "source_ids": [
+          "s2"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "action",
+        "stage": "manager_approval",
+        "name": null,
+        "source_ids": [
+          "s5"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "action",
+        "stage": "transfer_to_specialist",
+        "name": null,
+        "source_ids": [
+          "s3"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "action",
+        "stage": "specialist_check",
+        "name": null,
+        "source_ids": [
+          "s6"
+        ],
+        "blocks": [],
+        "branches": [],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      },
+      {
+        "kind": "decision",
+        "stage": null,
+        "name": "Заявка корректна?",
+        "source_ids": [
+          "s7",
+          "s8"
+        ],
+        "blocks": [],
+        "branches": [
+          {
+            "condition": "Корректна и закупка возможна",
+            "source_ids": [
+              "s7"
+            ],
+            "blocks": [
+              {
+                "kind": "action",
+                "stage": "order_creation",
+                "name": null,
+                "source_ids": [
+                  "s7"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "outcome",
+                "stage": null,
+                "name": "Заказ оформлен",
+                "source_ids": [
+                  "s11"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              }
+            ]
+          },
+          {
+            "condition": "Есть проблема",
+            "source_ids": [
+              "s8"
+            ],
+            "blocks": [
+              {
+                "kind": "action",
+                "stage": "return_to_employee",
+                "name": null,
+                "source_ids": [
+                  "s8"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "action",
+                "stage": "employee_correction",
+                "name": null,
+                "source_ids": [
+                  "s9"
+                ],
+                "blocks": [],
+                "branches": [],
+                "target_stage": null,
+                "repeat_when": null,
+                "exit_when": null,
+                "end_mode": "normal"
+              },
+              {
+                "kind": "repeat",
+                "stage": null,
+                "name": null,
+                "source_ids": [
+                  "s10"
+                ],
+                "blocks": [
+                  {
+                    "kind": "action",
+                    "stage": "specialist_check",
+                    "name": null,
+                    "source_ids": [
+                      "s10"
+                    ],
+                    "blocks": [],
+                    "branches": [],
+                    "target_stage": null,
+                    "repeat_when": null,
+                    "exit_when": null,
+                    "end_mode": "normal"
+                  }
+                ],
+                "branches": [],
+                "target_stage": "specialist_check",
+                "repeat_when": "проблема остается",
+                "exit_when": "нет проблем",
+                "end_mode": "normal"
+              }
+            ]
+          }
+        ],
+        "target_stage": null,
+        "repeat_when": null,
+        "exit_when": null,
+        "end_mode": "normal"
+      }
+    ],
+    "questions": []
+  },
+  "sources": {
+    "description": "Хочу описать процесс согласования заявки на закупку оборудования для отдела. Инициатором выступает сотрудник отдела: он формирует заявку и отправляет её своему руководителю на согласование. После согласования заявка должна попасть к специалисту по закупкам. Дальше порядок действий я хочу уточнить вместе с тобой.\nПосле согласования руководителем заявка передаётся специалисту по закупкам. Он проверяет корректность заявки и возможность закупки.\nЕсли заявка корректна и закупка возможна, специалист оформляет заказ. Если есть проблема, заявка возвращается сотруднику отдела на доработку.\n\nСотрудник отдела исправляет заявку и снова отправляет её специалисту по закупкам. Специалист повторно проверяет корректность заявки и возможность закупки. После оформления заказа процесс завершается событием «Заказ оформлен». Никаких других отказов и завершений не добавляй.",
+    "s1": "Хочу описать процесс согласования заявки на закупку оборудования для отдела.",
+    "s2": "Инициатором выступает сотрудник отдела: он формирует заявку и отправляет её своему руководителю на согласование.",
+    "s3": "После согласования заявка должна попасть к специалисту по закупкам.",
+    "s4": "Дальше порядок действий я хочу уточнить вместе с тобой.",
+    "s5": "После согласования руководителем заявка передаётся специалисту по закупкам.",
+    "s6": "Он проверяет корректность заявки и возможность закупки.",
+    "s7": "Если заявка корректна и закупка возможна, специалист оформляет заказ.",
+    "s8": "Если есть проблема, заявка возвращается сотруднику отдела на доработку.",
+    "s9": "Сотрудник отдела исправляет заявку и снова отправляет её специалисту по закупкам.",
+    "s10": "Специалист повторно проверяет корректность заявки и возможность закупки.",
+    "s11": "После оформления заказа процесс завершается событием «Заказ оформлен».",
+    "s12": "Никаких других отказов и завершений не добавляй."
+  }
+}

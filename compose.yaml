@@ -1,0 +1,49 @@
+name: bpmn-portfolio
+services:
+  web:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports: ["${WEB_BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-8080}:80"]
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/health"]
+      interval: 10s
+      retries: 5
+  api:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: sqlite:////data/portfolio.sqlite3
+      DATA_ENCRYPTION_KEY_FILE: /secrets/data.key
+      LOG_DIR: /data/logs
+      EMBEDDED_WORKER: "true"
+      WORKER_CONCURRENCY: "1"
+      LAYOUT_URL: http://layout:3001/layout
+      RENDER_URL: http://layout:3001/render
+    volumes: ["data:/data", "keys:/secrets"]
+    depends_on:
+      layout: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).read()"]
+      interval: 10s
+      retries: 5
+  layout:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: layout/Dockerfile
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 10s
+      retries: 5
+volumes:
+  data:
+  keys:
